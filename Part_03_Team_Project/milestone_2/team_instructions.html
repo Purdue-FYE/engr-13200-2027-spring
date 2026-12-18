@@ -1,0 +1,1038 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>M2: Instructions - Team &#8212; Purdue University ENGR 13200</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=329e18fc" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Part_03_Team_Project/milestone_2/team_instructions';</script>
+    <link rel="icon" href="../../_static/avatar.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="9.3. Milestone 3 - Brainstorming: Parameter Identification" href="../milestone_3/0_overview.html" />
+    <link rel="prev" title="M2: Client Memo" href="clientmemo.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Purdue University ENGR 13200 - Home"/>
+    <script>document.write(`<img src="../../_static/logo.png" class="logo__image only-dark" alt="Purdue University ENGR 13200 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../intro.html">
+                    Welcome to ENGR 13200
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Welcome to ENGR 132</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/course_schedule.html">Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/learning_objectives.html">Learning Objectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/meet_the_team.html">Meet Your Instructional Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/course_software.html">Course Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/programming_standards.html">Programming Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/academic_integrity.html">Academic Integrity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/extra_credit.html">Extra Credit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../glue_factory.html">Glue Factory</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">FYE Student Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/help_sessions.html">ENGR 132 Help Sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/ebec_studio.html">FYE-EBEC Undergraduate Coding and Debugging Studio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/fye_hub.html">FYE Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/ess.html">Engineering Success Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Part_00_Course_Resources/matlab_onramp.html">MATLAB Onramp</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Essentials and Exams</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/0_overview.html">1. Course Policies and Exams</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/2_inclass_overview.html">1.1. Course Policies Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/tasks/ind_1/instructions.html">1.1.1. Course Policies Exploration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/tasks/ica_1/instructions.html">1.1.2. ICA: Expectations Exchange</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/1_exam-overview.html">1.2. Exams in ENGR 132</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/tasks/exam_1/instructions.html">1.2.1. Exam 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_01_ENGR_Skills/M1_Orientation/tasks/exam_2/instructions.html">1.2.2. Exam 2</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Engineering Practices</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_01_ENGR_Skills/M2_AI/0_overview.html">2. Artificial Intelligence</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Part_01_ENGR_Skills/M2_AI/tasks/ind_1/instructions.html">2.1. AI: Tic Tac Toe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Part_01_ENGR_Skills/M2_AI/tasks/ind_2/instructions.html">2.2. AI: Traveling Salesman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Part_01_ENGR_Skills/M2_AI/tasks/ind_3/instructions.html">2.3. AI: EV Charging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_01_ENGR_Skills/M3_Teaming/0_overview.html">3. Teaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Part_01_ENGR_Skills/M3_Teaming/CATME_instructions.html">3.1. CATME</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Part_01_ENGR_Skills/M3_Teaming/CodeOfCoop_inst.html">3.2. TM: Code of Cooperation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Part_01_ENGR_Skills/M3_Teaming/CodeOfCoop_revisit_inst.html">3.3. TM: Code of Cooperation Revisit</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">MATLAB Skills</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/0_overview.html">4. MATLAB Foundations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/1_preclass_overview.html">4.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/1.1_materials.html">4.1.1. PCMs: MATLAB Foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/tasks/pre_1/instructions.html">4.1.2. PCA: Engineering Calculations in MATLAB</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/2_inclass_overview.html">4.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/tasks/ica_1/instructions.html">4.2.1. ICA: Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M1/tasks/ica_2/instructions.html">4.2.2. ICA: Title</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/0_overview.html">5. Data Manipulation and Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/1_preclass_overview.html">5.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/1.1_materials.html">5.1.1. PCMs: Data Manipulation and Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/tasks/pre_1/instructions.html">5.1.2. PCA: Array Operations in MATLAB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/tasks/pre_2/instructions.html">5.1.3. PCA: Importing and Visualizing Data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/2_inclass_overview.html">5.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/tasks/ica_1/instructions.html">5.2.1. ICA: Team Plan - Data Manipulation and Visualiztion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/tasks/ica_2/instructions.html">5.2.2. ICA: Name</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/3_assignment_overview.html">5.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M2/tasks/ind_1/instructions.html">5.3.1. MA: Data Manipulation and Visualization</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/0_overview.html">6. Logic and Modularity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/1_preclass_overview.html">6.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/1.1_materials.html">6.1.1. PCMs: Logic and Modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/tasks/pre_1/instructions.html">6.1.2. PCA: Logic and Selection Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/tasks/pre_2/instructions.html">6.1.3. PCA: User-Defined Functions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/2_inclass_overview.html">6.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/tasks/ica_1/instructions.html">6.2.1. ICA: Team Plan - Logic and Modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/tasks/ica_2/instructions.html">6.2.2. ICA: Title</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/3_assignment_overview.html">6.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M3/tasks/ind_1/instructions.html">6.3.1. MA: Logic and Modularity</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/0_overview.html">7. Looping Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/1_preclass_overview.html">7.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/1.1_materials.html">7.1.1. PCMs: Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/pre_1/instructions.html">7.1.2. PCA: While Loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/pre_2/instructions.html">7.1.3. PCA: For Loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/pre_3/instructions.html">7.1.4. PCA: Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/2_inclass_overview.html">7.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/ica_1/instructions.html">7.2.1. ICA: Team Plan - Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/ica_2/instructions.html">7.2.2. ICA: Team Plan - Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/3_assignment_overview.html">7.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/ind_1/instructions.html">7.3.1. MA: Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M4/tasks/ind_2/instructions.html">7.3.2. MA: Nested Structures</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/0_overview.html">8. Regression and Analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/1_preclass_overview.html">8.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/1.1_materials.html">8.1.1. PCMs: Regression and Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/tasks/pre_1/instructions.html">8.1.2. PCA: Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/tasks/pre_2/instructions.html">8.1.3. PCA: Non-Linear Regression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/2_inclass_overview.html">8.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/tasks/ica_1/instructions.html">8.2.1. ICA: Team Plan - Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/tasks/ica_2/instructions.html">8.2.2. ICA: Team Plan - Non-Linear Regression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/3_assignment_overview.html">8.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/tasks/ind_1/instructions.html">8.3.1. MA: Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../Part_02_MATLAB_Skills/M5/tasks/ind_2/instructions.html">8.3.2. MA: Non-Linear Regression</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Team Project</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../0_overview.html">9. Team Project</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="../milestone_1/0_overview.html">9.1. Milestone 1 - Project Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_1/clientmemo.html">M1: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_1/ind_instructions.html">M1: Instructions - Individual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="0_overview.html">9.2. Milestone 2 - Brainstorming: Data Handling Methods</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="clientmemo.html">M2: Client Memo</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">M2: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../milestone_3/0_overview.html">9.3. Milestone 3 - Brainstorming: Parameter Identification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_3/team_instructions.html">M3: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../milestone_4/0_overview.html">9.4. Milestone 4 - Algorithm Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_4/ind_instructions.html">M4: Instructions - Individual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_4/team_instructions.html">M4: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../milestone_5/0_overview.html">9.5. Milestone 5 - Algorithm Benchmarking</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_5/clientmemo.html">M5: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_5/team_instructions.html">M5: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../milestone_6/0_overview.html">9.6. Milestone 6 - Algorithm Refinement</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_6/ind_instructions.html">M6: Instructions - Individual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_6/team_instructions.html">M6: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../milestone_7/0_overview.html">9.7. Milestone 7 - Final Algorithm and Technical Brief</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_7/clientmemo.html">M7: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../milestone_7/team_instructions.html">M7: Instructions - Team</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Individual Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Part_04_Individual_Project/0_overview.html">10. Individual Project</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Purdue-ENGR-13200/2026-fall/issues/new?title=Issue%20on%20page%20%2FPart_03_Team_Project/milestone_2/team_instructions.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button"
+   title="Open an issue"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>M2: Instructions - Team</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#team-progress-report-setup">Team Progress Report Setup</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-your-shared-report">Set Up Your Shared Report</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-progress-report-revision">Team Progress Report Revision</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-workspace-recommendations">Shared Workspace Recommendations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-review-of-m1-team-project-statement-and-reflection-synthesis">Part 1 - Review of M1: Team Project Statement and Reflection Synthesis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-problem-statement">1.1 | Team Problem Statement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-reflection-summary">1.2 | Team Reflection Summary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradescope-requirements">Gradescope Requirements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-data-handling-strategies">Part 2 – Data Handling Strategies</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#guidance-and-expectations">Guidance and Expectations</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#brainstorming-guidance">Brainstorming Guidance</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-expectations">Writing Expectations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-supporting-materials">Optional Supporting Materials</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#external-reference-expectations">External Reference Expectations</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategies-for-data-management">2.1 | Strategies for Data Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategies-for-data-cleaning">2.2 | Strategies for Data Cleaning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategies-for-data-visualization">2.3 | Strategies for Data Visualization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Gradescope Requirements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-milestone-2-file-uploads">Part 3 - Milestone 2 File Uploads</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-guide-saving-and-submitting-your-report-as-a-pdf">Quick Guide: Saving and Submitting Your Report as a PDF</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <p><span class="raw-html"><div class="d-none"></span></p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\newcommand\blank{~\underline{\hspace{1.2cm}}~}\\% Bold symbols (vectors)
+\newcommand\bs[1]{\mathbf{#1}}\\% Differential
+\newcommand\dd[2][]{\mathrm{d}^{#1}{#2}}  % use as \dd, \dd{x}, or \dd[2]{x}\\% Poor man's siunitx
+\newcommand\unit[1]{\mathrm{#1}}
+\newcommand\num[1]{#1}
+\newcommand\qty[2]{#1~\unit{#2}}\\\newcommand\per{/}
+\newcommand\squared{{}^2}
+\newcommand\cubed{{}^3}
+%
+% Scale
+\newcommand\milli{\unit{m}}
+\newcommand\centi{\unit{c}}
+\newcommand\kilo{\unit{k}}
+\newcommand\mega{\unit{M}}
+%
+% Percent
+\newcommand\percent{\unit{\%}}
+%
+% Angle
+\newcommand\radian{\unit{rad}}
+\newcommand\degree{\unit{{\kern-4mu}^\circ}}
+%
+% Time
+\newcommand\second{\unit{s}}
+\newcommand\s{\second}
+\newcommand\minute{\unit{min}}
+\newcommand\hour{\unit{h}}
+%
+% Distance
+\newcommand\meter{\unit{m}}
+\newcommand\m{\meter}
+\newcommand\inch{\unit{in}}
+\newcommand\foot{\unit{ft}}
+%
+% Force
+\newcommand\newton{\unit{N}}
+\newcommand\kip{\unit{kip}} % kilopound in &quot;freedom&quot; units - edit made by Sri
+%
+% Mass
+\newcommand\gram{\unit{g}}
+\newcommand\g{\gram}
+\newcommand\kilogram{\unit{kg}}
+\newcommand\kg{\kilogram}
+\newcommand\grain{\unit{grain}}
+\newcommand\ounce{\unit{oz}}
+%
+% Temperature
+\newcommand\kelvin{\unit{K}}
+\newcommand\K{\kelvin}
+\newcommand\celsius{\unit{{}^\circ C}}
+\newcommand\C{\celsius}
+\newcommand\fahrenheit{\unit{{}^\circ F}}
+\newcommand\F{\fahrenheit}
+%
+% Area
+\newcommand\sqft{\unit{sq\,\foot}}  % square foot
+%
+% Volume
+\newcommand\liter{\unit{L}}
+\newcommand\gallon{\unit{gal}}
+%
+% Frequency
+\newcommand\hertz{\unit{Hz}}
+\newcommand\rpm{\unit{rpm}}
+%
+% Voltage
+\newcommand\volt{\unit{V}}
+\newcommand\V{\volt}
+\newcommand\millivolt{\milli\volt}
+\newcommand\mV{\milli\volt}
+\newcommand\kilovolt{\kilo\volt}
+\newcommand\kV{\kilo\volt}
+%
+% Current
+\newcommand\ampere{\unit{A}}
+\newcommand\A{\ampere}
+\newcommand\milliampereA{\milli\ampere}
+\newcommand\mA{\milli\ampere}
+\newcommand\kiloampereA{\kilo\ampere}
+\newcommand\kA{\kilo\ampere}
+%
+% Resistance
+\newcommand\ohm{\Omega}
+\newcommand\milliohm{\milli\ohm}
+\newcommand\kiloohm{\kilo\ohm} % correct SI spelling
+\newcommand\kilohm{\kilo\ohm} % &quot;American&quot; spelling used in siunitx
+\newcommand\megaohm{\mega\ohm} % correct SI spelling
+\newcommand\megohm{\mega\ohm} % &quot;American&quot; spelling used in siunitx
+%
+% Capacitance
+\newcommand\farad{\unit{F}}
+\newcommand\F{\farad}
+\newcommand\microfarad{\micro\farad}
+\newcommand\muF{\micro\farad}
+%
+% Inductance
+\newcommand\henry{\unit{H}}
+\newcommand\H{\henry}
+\newcommand\millihenry{\milli\henry}
+\newcommand\mH{\milli\henry}
+%
+% Power
+\newcommand\watt{\unit{W}}
+\newcommand\W{\watt}
+\newcommand\milliwatt{\milli\watt}
+\newcommand\mW{\milli\watt}
+\newcommand\kilowatt{\kilo\watt}
+\newcommand\kW{\kilo\watt}
+%
+% Energy
+\newcommand\joule{\unit{J}}
+\newcommand\J{\joule}
+%
+% Composite units
+%
+% Torque
+\newcommand\ozin{\unit{\ounce}\,\unit{in}}
+\newcommand\newtonmeter{\unit{\newton\,\meter}}
+%
+% Pressure
+\newcommand\psf{\unit{psf}}  % pounds per square foot
+\newcommand\pcf{\unit{pcf}}  % pounds per cubic foot
+\newcommand\pascal{\unit{Pa}}
+\newcommand\Pa{\pascal}
+\newcommand\ksi{\unit{ksi}} % kilopound per square inch
+\newcommand\bar{\unit{bar}}
+\end{aligned}\end{align} \]</div>
+<p><span class="raw-html"></div></span></p>
+<p>Dec 18, 2026 | 1901 words | 19 min read</p>
+<section class="tex2jax_ignore mathjax_ignore" id="m2-instructions-team">
+<span id="tp-m1-team-2"></span><h1>M2: Instructions - Team<a class="headerlink" href="#m2-instructions-team" title="Link to this heading">#</a></h1>
+<p>Read this page carefully. It provides you with all the requirements needed to complete Milestone 2. Your team is responsible for following all instructions to complete your work. Use professional language in all written responses.</p>
+<p>Complete all sections of the M2 Team Report Template following the instructions on this page. Once your report is complete, copy and paste the relevant sections into the designated items in Gradescope. Save all required files in the correct formats, follow the file naming conventions, and upload the files to Gradescope.</p>
+<section id="team-progress-report-setup">
+<h2>Team Progress Report Setup<a class="headerlink" href="#team-progress-report-setup" title="Link to this heading">#</a></h2>
+<p>Beginning in Milestone 2, your team will maintain a shared Team Progress Report that documents your work throughout the remainder of the project.</p>
+<section id="set-up-your-shared-report">
+<h3>Set Up Your Shared Report<a class="headerlink" href="#set-up-your-shared-report" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Select one team member to download the <a class="reference download internal" download="" href="../../_downloads/6441e906a18f51177cc5af05054223a1/cruiseAuto_teamReport_SSS_TT.docx"><code class="xref download docutils literal notranslate"><span class="pre">Team</span> <span class="pre">Progress</span> <span class="pre">Report</span> <span class="pre">template</span></code></a> and save the file in a shared workspace.</p>
+<ul class="simple">
+<li><p>Replace ‘SSS_TT’ with your section and team numbers in the filename.</p></li>
+<li><p>Invite all team members to the workspace—this is where work happens and all team files are stored.</p></li>
+</ul>
+</li>
+<li><p>Complete the <strong>Team Member Introduction</strong> table.</p></li>
+</ol>
+<ul class="simple">
+<li><p>Your team may choose any order. Alphabetical order by first or last name is recommended.</p></li>
+<li><p>Team member numbers determine the order in which individual work is included in the report. They are not associated with programmer roles, which will be formalized in Milestone 4.</p></li>
+</ul>
+<ol class="arabic simple" start="3">
+<li><p>Each team member must copy and paste their completed M1 Individual Report into the Team Progress Report under the Milestone 1 heading, in member number order.</p>
+<ul class="simple">
+<li><p>Include the report beginning with the <code class="docutils literal notranslate"><span class="pre">Member</span> <span class="pre">##:</span> <span class="pre">Name</span></code> heading.</p></li>
+<li><p>Do not revise or selectively remove content from your individual report.</p></li>
+</ul>
+</li>
+<li><p>Select one team member to download the <a class="reference download internal" download="" href="../../_downloads/fcb29189c0e34d1315528caa1f4b8f98/M2_cruiseAuto_teamReport_insert.docx"><code class="xref download docutils literal notranslate"><span class="pre">M2</span> <span class="pre">Team</span> <span class="pre">Report</span> <span class="pre">Template</span></code></a>.  Copy and paste the template insert into the <strong>Team Progress Report</strong> under the Milestone 2 header, then use the remaining instructions in this document to complete the M2 section of your report.</p></li>
+</ol>
+</section>
+<section id="team-progress-report-revision">
+<h3>Team Progress Report Revision<a class="headerlink" href="#team-progress-report-revision" title="Link to this heading">#</a></h3>
+<p>Only the <strong>MATLAB Built-In Functions</strong> and <strong>References</strong> sections need to be continuously revised. Otherwise, once a milestone is complete, do not delete or modify prior work, even when team plans and methods inevitably evolve. Optionally, you may add to prior work (e.g., add a new subheading with something like “Milestone M# Addendum”) to document significant updates or modifications.</p>
+</section>
+<section id="shared-workspace-recommendations">
+<h3>Shared Workspace Recommendations<a class="headerlink" href="#shared-workspace-recommendations" title="Link to this heading">#</a></h3>
+<p>Using either <strong>Box</strong> or <strong>OneDrive</strong> is recommended, but your team can choose any cloud service with the following capabilities:</p>
+<ul class="simple">
+<li><p>read/write access to shared <code class="docutils literal notranslate"><span class="pre">.docx</span></code> report template for all team members</p></li>
+<li><p>save/export copy as <code class="docutils literal notranslate"><span class="pre">.pdf</span></code> file</p></li>
+<li><p>real-time multi-user editing</p></li>
+<li><p>automatic version tracking</p></li>
+<li><p>deleted file recovery</p></li>
+</ul>
+</section>
+</section>
+<section id="part-1-review-of-m1-team-project-statement-and-reflection-synthesis">
+<h2>Part 1 - Review of M1: Team Project Statement and Reflection Synthesis<a class="headerlink" href="#part-1-review-of-m1-team-project-statement-and-reflection-synthesis" title="Link to this heading">#</a></h2>
+<p>Your team will collectively review your individual Milestone 1 submissions to develop a shared understanding of the project.</p>
+<p>Discuss shared observations, interpretations, and insights that other team members may have overlooked. Build on each other’s ideas and provide constructive feedback to clarify interpretations and strengthen your team’s alignment with the project goals.</p>
+<div class="warning admonition">
+<p class="admonition-title">Warning</p>
+<p>Your final responses should demonstrate <strong>evidence of team synthesis</strong>; submitting a single team member’s response without revision or integration does not meet this expectation.</p>
+</div>
+<section id="team-problem-statement">
+<h3>1.1 | Team Problem Statement<a class="headerlink" href="#team-problem-statement" title="Link to this heading">#</a></h3>
+<p>Review and discuss the individual problem statements written by each team member in Milestone 1. Identify elements that were consistent across responses, as well as ideas that provided additional context or clarification.</p>
+<p>Based on your discussion, write a synthesized team problem statement (4–6 sentences) that clearly communicates:</p>
+<ul class="simple">
+<li><p>The client’s needs.</p></li>
+<li><p>The engineering problem to be solved.</p></li>
+<li><p>Why the problem is important.</p></li>
+</ul>
+<p>Your team problem statement should meet the same criteria described in Milestone 1.</p>
+</section>
+<section id="team-reflection-summary">
+<h3>1.2 | Team Reflection Summary<a class="headerlink" href="#team-reflection-summary" title="Link to this heading">#</a></h3>
+<p>Review and discuss the individual reflection responses written by each team member in Milestone 1.</p>
+<p>Your discussion should focus on:</p>
+<ul class="simple">
+<li><p>Developing a shared understanding of the project context.</p></li>
+<li><p>How the models described in the client memo relate to the dataset.</p></li>
+<li><p>Observations about how the data behaves.</p></li>
+<li><p>Which exploratory visualizations from Milestone 1 were most helpful and why.</p></li>
+</ul>
+<p>Based on this discussion, write a <strong>collective reflection paragraph (4–6 sentences)</strong> that summarizes your team’s shared observations, emerging questions, and early ideas about how the dataset and instrumentation details may influence later analysis.</p>
+</section>
+<section id="gradescope-requirements">
+<h3>Gradescope Requirements<a class="headerlink" href="#gradescope-requirements" title="Link to this heading">#</a></h3>
+<p>For each section in Part 1:</p>
+<ol class="arabic simple">
+<li><p>Complete the written response under the corresponding heading in your Team Progress Report.</p></li>
+<li><p>Copy and paste the response into its designated textbox in Gradescope.</p></li>
+</ol>
+</section>
+</section>
+<section id="part-2-data-handling-strategies">
+<h2>Part 2 – Data Handling Strategies<a class="headerlink" href="#part-2-data-handling-strategies" title="Link to this heading">#</a></h2>
+<p>CruiseAuto has provided your team with raw sensor data from preliminary ACC performance tests using the new eco-friendly tires.</p>
+<p>Unlike the representative profiles analyzed in Milestone 1, these data include normal sensor noise and potential instrumentation issues, such as frozen readings, dropped values, and other irregularities that must be addressed before analysis.</p>
+<p>Because testing has only recently begun, the dataset included with this milestone represents only a small portion of the full testing program. Your team will use both the processed dataset from Milestone 1 and the new raw dataset to begin planning how your algorithm will handle experimental data.</p>
+<p>At this stage, your goal is not to write code or fully solve these problems, but to explore and evaluate possible strategies your algorithm could use to prepare raw data for analysis. Your brainstorming should consider three connected aspects of working with experimental data:</p>
+<ul class="simple">
+<li><p><strong>Data Management:</strong> How your program will import, organize, and store information from multiple data files that may use different identifiers and may or may not include repeated measurements.</p></li>
+<li><p><strong>Data Cleaning:</strong> How your program will detect and handle sensor errors or inconsistencies in the data.</p></li>
+<li><p><strong>Data Visualization:</strong> How plots and figures can help inspect data quality and communicate system behavior.</p></li>
+</ul>
+<section id="guidance-and-expectations">
+<h3>Guidance and Expectations<a class="headerlink" href="#guidance-and-expectations" title="Link to this heading">#</a></h3>
+<section id="brainstorming-guidance">
+<h4>Brainstorming Guidance<a class="headerlink" href="#brainstorming-guidance" title="Link to this heading">#</a></h4>
+<p>Before documenting your responses, your team should first <strong>brainstorm several possible strategies</strong> for addressing the task in each subsection (2.1–2.3). From that list, <strong>select two strategies</strong> to document and discuss in detail.</p>
+<p>The two strategies should represent different design choices or priorities, but they do not need to be mutually exclusive. In practice, elements of both strategies may appear in your final algorithm.</p>
+<p>Your goal is to demonstrate thoughtful exploration of possible solutions, not to identify a single “correct” method.</p>
+</section>
+<section id="writing-expectations">
+<h4>Writing Expectations<a class="headerlink" href="#writing-expectations" title="Link to this heading">#</a></h4>
+<p>For each subsection (2.1–2.3), your team will write four short paragraphs following the structure in <a class="reference internal" href="#tp-m2-writing-exp"><span class="std std-numref">Table 9.4</span></a> below.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="tp-m2-writing-exp">
+<caption><span class="caption-number">Table 9.4 </span><span class="caption-text">Writing Expectations for M2 Part 2</span><a class="headerlink" href="#tp-m2-writing-exp" title="Link to this table">#</a></caption>
+<thead>
+<tr class="row-odd"><th class="head"><p>Paragraph</p></th>
+<th class="head"><p>Requirements</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Task Overview</strong></p></td>
+<td><p>Briefly explain what problem your algorithm must solve and why it matters for the CruiseAuto project (2–3 sentences).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Strategy 1</strong></p></td>
+<td><p>Describe your first proposed method. Explain the logic of the approach and reference any MATLAB functions or operations that would be important for implementing it. Do not include written code.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Strategy 2</strong></p></td>
+<td><p>Describe your second proposed method using the same format and level of detail as Strategy 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Strategy Discussion</strong></p></td>
+<td><p>Evaluate the strengths and limitations of both strategies and explain how you expect them to perform within the project context. <strong>Support your reasoning with at least one credible external reference.</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All written responses should be clear, professional, and presented as coherent, evidence-based explanations.</p>
+</section>
+<section id="optional-supporting-materials">
+<h4>Optional Supporting Materials<a class="headerlink" href="#optional-supporting-materials" title="Link to this heading">#</a></h4>
+<p>You may include sketches, diagrams, or flowcharts in your report to document your thinking, but the written design consideration paragraphs and structured comment blocks must clearly communicate the team’s reasoning on their own.</p>
+</section>
+<section id="external-reference-expectations">
+<h4>External Reference Expectations<a class="headerlink" href="#external-reference-expectations" title="Link to this heading">#</a></h4>
+<p>Each subsection (2.1–2.3) must include at least one external reference that helps support or justify your reasoning when evaluating strategies.</p>
+<p><strong>Acceptable references should be:</strong></p>
+<ul class="simple">
+<li><p><strong>External</strong> - not course materials or MATLAB documentation.</p></li>
+<li><p><strong>Authoritative</strong> - written by a credible source such as technical documentation, textbooks, academic publications, or professional educational resources.</p></li>
+<li><p><strong>Explanatory</strong> - explains <strong>why or when a method is appropriate</strong>, not simply what a function does.</p></li>
+</ul>
+<p><strong>Examples of appropriate external sources may include:</strong></p>
+<ul class="simple">
+<li><p>Technical or educational programming resources (e.g., W3Schools, WolframAlpha).</p></li>
+<li><p>Textbooks or professional materials on data analysis or programming.</p></li>
+<li><p>Technical reports, white papers, or engineering documentation.</p></li>
+<li><p>Peer-reviewed research articles.</p></li>
+</ul>
+<p><strong>The following resources may be used to support your understanding, but do not qualify as external sources for this assignment:</strong></p>
+<ul class="simple">
+<li><p>Course materials</p></li>
+<li><p>MATLAB documentation (requires descriptive built-in function entry, if applicable)</p></li>
+<li><p>AI-generated responses (requires descriptive AI Use disclosure)</p></li>
+<li><p>Blogs, forums, or user discussion boards</p></li>
+</ul>
+<div class="note admonition">
+<p class="admonition-title">Using &amp; Citing External Resources</p>
+<p>If external sources are used, each must be properly cited with (1) an in-text citation referenced in the body of the text and (2) a full citation in <strong>References</strong> of the <strong>CruiseAuto Team Progress Report</strong>. <a class="reference external" href="https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_basic_rules.html">Use APA 7th style [help link].</a></p>
+</div>
+</section>
+</section>
+<section id="strategies-for-data-management">
+<h3>2.1 | Strategies for Data Management<a class="headerlink" href="#strategies-for-data-management" title="Link to this heading">#</a></h3>
+<p>Brainstorm and document two possible strategies for importing, organizing, and storing raw data files. Your goal is to plan how your algorithm will bring external data into MATLAB and organize it so that it can be used reliably across multiple analysis steps.</p>
+<p>Consider the following questions during your brainstorming discussion:</p>
+<ul class="simple">
+<li><p>How will your program read data that currently exists outside MATLAB (e.g., CSV files)?</p></li>
+<li><p>How might your program read and interpret header information to identify vehicle, tire, and test conditions?</p></li>
+<li><p>How might your program handle missing identifiers, repeated measurements, or variable dataset sizes?</p></li>
+<li><p>How should the data be structured within MATLAB (e.g., tables, matrices, arrays, or structures) so that it can be reliably stored and passed between steps of the algorithm?</p></li>
+</ul>
+</section>
+<section id="strategies-for-data-cleaning">
+<h3>2.2 | Strategies for Data Cleaning<a class="headerlink" href="#strategies-for-data-cleaning" title="Link to this heading">#</a></h3>
+<p>Brainstorm and document two possible strategies for detecting and handling data quality issues in the raw dataset. Your goal is to identify data problems that interfere with analysis while preserving real system behavior.</p>
+<p>Consider the following questions during your brainstorming discussion:</p>
+<ul class="simple">
+<li><p>How might patterns of variation within a trial, between repeated trials, or across datasets help distinguish normal behavior from sensor errors?</p></li>
+<li><p>How can your algorithm detect different types of sensor problems, such as missing values, frozen readings, or unrealistic spikes?</p></li>
+<li><p>What types of correction or filtering methods might be appropriate for each type of issue?</p></li>
+</ul>
+</section>
+<section id="strategies-for-data-visualization">
+<h3>2.3 | Strategies for Data Visualization<a class="headerlink" href="#strategies-for-data-visualization" title="Link to this heading">#</a></h3>
+<p>Brainstorm and document two possible strategies for visualizing the raw or cleaned data. Your goal is to select visualizations that help inspect data quality, understand system behavior, and guide decisions about later analysis steps.</p>
+<p>Consider the following questions during your brainstorming discussion:</p>
+<ul class="simple">
+<li><p>What plots would help reveal sensor errors, irregular patterns, or unexpected behavior in the raw data?</p></li>
+<li><p>Which visualizations might help identify system response characteristics relevant to modeling?</p></li>
+<li><p>Where in the algorithm workflow would these visualizations be most useful (e.g., initial inspection, after cleaning, or during analysis)?</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>Gradescope Requirements<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>For each section in Part 2:</p>
+<ol class="arabic simple">
+<li><p>Complete all four written paragraphs under the corresponding heading in your Team Progress Report.</p></li>
+<li><p>Include any optional supporting materials in your Team Progress Report.</p></li>
+<li><p>Copy and paste each written paragraph into its designated textbox in Gradescope.</p></li>
+</ol>
+<p>Supporting sketches, diagrams, and flowcharts do not need to be copied into Gradescope.</p>
+</section>
+</section>
+<section id="part-3-milestone-2-file-uploads">
+<h2>Part 3 - Milestone 2 File Uploads<a class="headerlink" href="#part-3-milestone-2-file-uploads" title="Link to this heading">#</a></h2>
+<p>Before submitting your Milestone 2 deliverables:</p>
+<ul class="simple">
+<li><p>Review the team submission procedures provided in the <a class="reference internal" href="../0_overview.html"><span class="doc">Project Overview</span></a>.</p></li>
+<li><p>Verify that all required sections of the Milestone 2 Team Report Template are complete.</p></li>
+<li><p>Update the MATLAB Built-In Functions and References sections of your Team Progress Report, as applicable.</p></li>
+<li><p>Verify that all required written responses have been copied into their designated items in Gradescope.</p></li>
+<li><p>Save your Team Progress Report as <span class="pasted-text">M2_cruiseAuto_teamReport_SSS_TT.pdf</span>. Replace <strong>SSS</strong> with your 3-digit section number and <strong>TT</strong> with your 2-digit team number.</p></li>
+<li><p>Upload the PDF to the designated item in Gradescope.</p></li>
+</ul>
+<section id="quick-guide-saving-and-submitting-your-report-as-a-pdf">
+<h3>Quick Guide: Saving and Submitting Your Report as a PDF<a class="headerlink" href="#quick-guide-saving-and-submitting-your-report-as-a-pdf" title="Link to this heading">#</a></h3>
+<p>To complete your technical report, you must edit the provided <strong>Word template (<code class="docutils literal notranslate"><span class="pre">.docx</span></code>)</strong> and convert it to a <strong>PDF</strong> for final grading. Follow this simplified workflow:</p>
+<ol class="arabic simple">
+<li><p><strong>Edit in Word:</strong> Download and open the <code class="docutils literal notranslate"><span class="pre">.docx</span></code> template in Microsoft Word. Avoid editing in web previewers or Google Docs, as they will corrupt your formulas and chart formatting.</p></li>
+<li><p><strong>Save as PDF Only When Finished:</strong> Type your answers and copy any charts or images directly into the Word document, saving your progress frequently. Once your report is 100% complete, save or export the document as a PDF. <em>(Do not convert to PDF early, as PDFs are static and cannot be edited.)</em></p></li>
+<li><p><strong>Submit to Gradescope:</strong> Upload your finalized PDF and any other required deliverables to the corresponding assignment in Gradescope. Always review your uploaded files from the Gradescope confirmation screen to verify your work is complete.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Part_03_Team_Project/milestone_2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="clientmemo.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">M2: Client Memo</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../milestone_3/0_overview.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">9.3. </span>Milestone 3 - Brainstorming: Parameter Identification</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#team-progress-report-setup">Team Progress Report Setup</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#set-up-your-shared-report">Set Up Your Shared Report</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-progress-report-revision">Team Progress Report Revision</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#shared-workspace-recommendations">Shared Workspace Recommendations</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-review-of-m1-team-project-statement-and-reflection-synthesis">Part 1 - Review of M1: Team Project Statement and Reflection Synthesis</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-problem-statement">1.1 | Team Problem Statement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-reflection-summary">1.2 | Team Reflection Summary</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradescope-requirements">Gradescope Requirements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2-data-handling-strategies">Part 2 – Data Handling Strategies</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#guidance-and-expectations">Guidance and Expectations</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#brainstorming-guidance">Brainstorming Guidance</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-expectations">Writing Expectations</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-supporting-materials">Optional Supporting Materials</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#external-reference-expectations">External Reference Expectations</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategies-for-data-management">2.1 | Strategies for Data Management</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategies-for-data-cleaning">2.2 | Strategies for Data Cleaning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strategies-for-data-visualization">2.3 | Strategies for Data Visualization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Gradescope Requirements</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-milestone-2-file-uploads">Part 3 - Milestone 2 File Uploads</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-guide-saving-and-submitting-your-report-as-a-pdf">Quick Guide: Saving and Submitting Your Report as a PDF</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By <a href="/fall-2026/Appendices/contributors.html">Contributors</a>
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025 All rights reserved..
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

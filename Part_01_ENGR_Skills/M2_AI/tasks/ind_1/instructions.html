@@ -1,0 +1,1494 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.1. AI: Tic Tac Toe &#8212; Purdue University ENGR 13200</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=329e18fc" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Part_01_ENGR_Skills/M2_AI/tasks/ind_1/instructions';</script>
+    <link rel="icon" href="../../../../_static/avatar.png"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="2.2. AI: Traveling Salesman" href="../ind_2/instructions.html" />
+    <link rel="prev" title="2. Artificial Intelligence" href="../../0_overview.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="Purdue University ENGR 13200 - Home"/>
+    <script>document.write(`<img src="../../../../_static/logo.png" class="logo__image only-dark" alt="Purdue University ENGR 13200 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../intro.html">
+                    Welcome to ENGR 13200
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Welcome to ENGR 132</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/course_schedule.html">Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/learning_objectives.html">Learning Objectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/meet_the_team.html">Meet Your Instructional Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/course_software.html">Course Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/programming_standards.html">Programming Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/academic_integrity.html">Academic Integrity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/extra_credit.html">Extra Credit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../glue_factory.html">Glue Factory</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">FYE Student Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/help_sessions.html">ENGR 132 Help Sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/ebec_studio.html">FYE-EBEC Undergraduate Coding and Debugging Studio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/fye_hub.html">FYE Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/ess.html">Engineering Success Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/matlab_onramp.html">MATLAB Onramp</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Essentials and Exams</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../M1_Orientation/0_overview.html">1. Course Policies and Exams</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../M1_Orientation/2_inclass_overview.html">1.1. Course Policies Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/ind_1/instructions.html">1.1.1. Course Policies Exploration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/ica_1/instructions.html">1.1.2. ICA: Expectations Exchange</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../M1_Orientation/1_exam-overview.html">1.2. Exams in ENGR 132</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/exam_1/instructions.html">1.2.1. Exam 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/exam_2/instructions.html">1.2.2. Exam 2</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Engineering Practices</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../0_overview.html">2. Artificial Intelligence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.1. AI: Tic Tac Toe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ind_2/instructions.html">2.2. AI: Traveling Salesman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ind_3/instructions.html">2.3. AI: EV Charging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../M3_Teaming/0_overview.html">3. Teaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../M3_Teaming/CATME_instructions.html">3.1. CATME</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../M3_Teaming/CodeOfCoop_inst.html">3.2. TM: Code of Cooperation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../M3_Teaming/CodeOfCoop_revisit_inst.html">3.3. TM: Code of Cooperation Revisit</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">MATLAB Skills</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/0_overview.html">4. MATLAB Foundations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/1_preclass_overview.html">4.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/1.1_materials.html">4.1.1. PCMs: MATLAB Foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/tasks/pre_1/instructions.html">4.1.2. PCA: Engineering Calculations in MATLAB</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/2_inclass_overview.html">4.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/tasks/ica_1/instructions.html">4.2.1. ICA: Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/tasks/ica_2/instructions.html">4.2.2. ICA: Title</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/0_overview.html">5. Data Manipulation and Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/1_preclass_overview.html">5.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/1.1_materials.html">5.1.1. PCMs: Data Manipulation and Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/pre_1/instructions.html">5.1.2. PCA: Array Operations in MATLAB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/pre_2/instructions.html">5.1.3. PCA: Importing and Visualizing Data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/2_inclass_overview.html">5.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/ica_1/instructions.html">5.2.1. ICA: Team Plan - Data Manipulation and Visualiztion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/ica_2/instructions.html">5.2.2. ICA: Name</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/3_assignment_overview.html">5.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/ind_1/instructions.html">5.3.1. MA: Data Manipulation and Visualization</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/0_overview.html">6. Logic and Modularity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/1_preclass_overview.html">6.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/1.1_materials.html">6.1.1. PCMs: Logic and Modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/pre_1/instructions.html">6.1.2. PCA: Logic and Selection Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/pre_2/instructions.html">6.1.3. PCA: User-Defined Functions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/2_inclass_overview.html">6.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/ica_1/instructions.html">6.2.1. ICA: Team Plan - Logic and Modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/ica_2/instructions.html">6.2.2. ICA: Title</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/3_assignment_overview.html">6.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/ind_1/instructions.html">6.3.1. MA: Logic and Modularity</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/0_overview.html">7. Looping Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/1_preclass_overview.html">7.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/1.1_materials.html">7.1.1. PCMs: Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/pre_1/instructions.html">7.1.2. PCA: While Loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/pre_2/instructions.html">7.1.3. PCA: For Loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/pre_3/instructions.html">7.1.4. PCA: Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/2_inclass_overview.html">7.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ica_1/instructions.html">7.2.1. ICA: Team Plan - Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ica_2/instructions.html">7.2.2. ICA: Team Plan - Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/3_assignment_overview.html">7.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ind_1/instructions.html">7.3.1. MA: Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ind_2/instructions.html">7.3.2. MA: Nested Structures</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/0_overview.html">8. Regression and Analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/1_preclass_overview.html">8.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/1.1_materials.html">8.1.1. PCMs: Regression and Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/pre_1/instructions.html">8.1.2. PCA: Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/pre_2/instructions.html">8.1.3. PCA: Non-Linear Regression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/2_inclass_overview.html">8.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ica_1/instructions.html">8.2.1. ICA: Team Plan - Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ica_2/instructions.html">8.2.2. ICA: Team Plan - Non-Linear Regression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/3_assignment_overview.html">8.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ind_1/instructions.html">8.3.1. MA: Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ind_2/instructions.html">8.3.2. MA: Non-Linear Regression</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Team Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/0_overview.html">9. Team Project</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_1/0_overview.html">9.1. Milestone 1 - Project Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_1/clientmemo.html">M1: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_1/ind_instructions.html">M1: Instructions - Individual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_2/0_overview.html">9.2. Milestone 2 - Brainstorming: Data Handling Methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_2/clientmemo.html">M2: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_2/team_instructions.html">M2: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_3/0_overview.html">9.3. Milestone 3 - Brainstorming: Parameter Identification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_3/team_instructions.html">M3: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_4/0_overview.html">9.4. Milestone 4 - Algorithm Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_4/ind_instructions.html">M4: Instructions - Individual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_4/team_instructions.html">M4: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_5/0_overview.html">9.5. Milestone 5 - Algorithm Benchmarking</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_5/clientmemo.html">M5: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_5/team_instructions.html">M5: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_6/0_overview.html">9.6. Milestone 6 - Algorithm Refinement</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_6/ind_instructions.html">M6: Instructions - Individual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_6/team_instructions.html">M6: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_7/0_overview.html">9.7. Milestone 7 - Final Algorithm and Technical Brief</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_7/clientmemo.html">M7: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_7/team_instructions.html">M7: Instructions - Team</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Individual Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_04_Individual_Project/0_overview.html">10. Individual Project</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Purdue-ENGR-13200/2026-fall/issues/new?title=Issue%20on%20page%20%2FPart_01_ENGR_Skills/M2_AI/tasks/ind_1/instructions.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button"
+   title="Open an issue"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>AI: Tic Tac Toe</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activity-sequence">Activity Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-thinking-and-the-reason-for-this-activity">Computational thinking and the reason for this activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-begin-without-a-computer">Why begin without a computer?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-thinking-and-critical-thinking">Computational thinking and critical thinking</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instructions">Instructions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-explore-the-game">Part 1. Explore the game</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2a-create-a-labeling-system">Part 2A. Create a labeling system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2b-write-and-test-algorithm-version-1">Part 2B. Write and test Algorithm Version 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-initial-reflection-and-recorded-discussion">Part 3. Initial reflection and recorded discussion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-tournament-of-algorithms">Part 4. Tournament of algorithms</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#document-the-game-not-only-the-score">Document the game, not only the score</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-build-the-dataset-evaluate-results-and-revise">Part 5: Build the dataset, evaluate results, and revise</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-a-reproducible-record-of-40-games">Complete a reproducible record of 40 games</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#define-how-the-system-recognizes-outcomes">Define how the system recognizes outcomes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze-and-improve-your-algorithm">Analyze and improve your algorithm</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-final-reflection-and-submission">Part 6: Final reflection and submission</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#final-reflection-prompt">Final reflection prompt</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-what-the-game-models">Machine learning: What the game models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-examples-feedback-and-updates">Rules, examples, feedback, and updates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-actually-changes-in-this-activity">What actually changes in this activity?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-data-quality-and-variety-matter">Why data quality and variety matter</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-training-how-a-language-model-learns">LLM training: How a language model learns</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-data-and-represent-tokens">1. Prepare data and represent tokens</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pretrain-with-next-token-prediction">2. Pretrain with next token prediction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-context-through-attention">3. Use context through attention</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-behavior-after-pretraining">4. Refine behavior after pretraining</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluate-and-generate-responses">5. Evaluate and generate responses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-game-with-llms-and-using-ai-responsibly">Comparing the game with LLMs and using AI responsibly</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prompting-is-different-from-training">Prompting is different from training</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#allowed-ai-support-for-this-activity">Allowed AI support for this activity</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables-and-rubric">Deliverables and Rubric</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-submit">What to Submit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rubric">Rubric</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-partial-credit-works">How partial credit works</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references-and-further-reading">References and further reading</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#course-materials">Course Materials</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradescope-submission">Gradescope Submission</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <p><span class="raw-html"><div class="d-none"></span></p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\newcommand\blank{~\underline{\hspace{1.2cm}}~}\\% Bold symbols (vectors)
+\newcommand\bs[1]{\mathbf{#1}}\\% Differential
+\newcommand\dd[2][]{\mathrm{d}^{#1}{#2}}  % use as \dd, \dd{x}, or \dd[2]{x}\\% Poor man's siunitx
+\newcommand\unit[1]{\mathrm{#1}}
+\newcommand\num[1]{#1}
+\newcommand\qty[2]{#1~\unit{#2}}\\\newcommand\per{/}
+\newcommand\squared{{}^2}
+\newcommand\cubed{{}^3}
+%
+% Scale
+\newcommand\milli{\unit{m}}
+\newcommand\centi{\unit{c}}
+\newcommand\kilo{\unit{k}}
+\newcommand\mega{\unit{M}}
+%
+% Percent
+\newcommand\percent{\unit{\%}}
+%
+% Angle
+\newcommand\radian{\unit{rad}}
+\newcommand\degree{\unit{{\kern-4mu}^\circ}}
+%
+% Time
+\newcommand\second{\unit{s}}
+\newcommand\s{\second}
+\newcommand\minute{\unit{min}}
+\newcommand\hour{\unit{h}}
+%
+% Distance
+\newcommand\meter{\unit{m}}
+\newcommand\m{\meter}
+\newcommand\inch{\unit{in}}
+\newcommand\foot{\unit{ft}}
+%
+% Force
+\newcommand\newton{\unit{N}}
+\newcommand\kip{\unit{kip}} % kilopound in &quot;freedom&quot; units - edit made by Sri
+%
+% Mass
+\newcommand\gram{\unit{g}}
+\newcommand\g{\gram}
+\newcommand\kilogram{\unit{kg}}
+\newcommand\kg{\kilogram}
+\newcommand\grain{\unit{grain}}
+\newcommand\ounce{\unit{oz}}
+%
+% Temperature
+\newcommand\kelvin{\unit{K}}
+\newcommand\K{\kelvin}
+\newcommand\celsius{\unit{{}^\circ C}}
+\newcommand\C{\celsius}
+\newcommand\fahrenheit{\unit{{}^\circ F}}
+\newcommand\F{\fahrenheit}
+%
+% Area
+\newcommand\sqft{\unit{sq\,\foot}}  % square foot
+%
+% Volume
+\newcommand\liter{\unit{L}}
+\newcommand\gallon{\unit{gal}}
+%
+% Frequency
+\newcommand\hertz{\unit{Hz}}
+\newcommand\rpm{\unit{rpm}}
+%
+% Voltage
+\newcommand\volt{\unit{V}}
+\newcommand\V{\volt}
+\newcommand\millivolt{\milli\volt}
+\newcommand\mV{\milli\volt}
+\newcommand\kilovolt{\kilo\volt}
+\newcommand\kV{\kilo\volt}
+%
+% Current
+\newcommand\ampere{\unit{A}}
+\newcommand\A{\ampere}
+\newcommand\milliampereA{\milli\ampere}
+\newcommand\mA{\milli\ampere}
+\newcommand\kiloampereA{\kilo\ampere}
+\newcommand\kA{\kilo\ampere}
+%
+% Resistance
+\newcommand\ohm{\Omega}
+\newcommand\milliohm{\milli\ohm}
+\newcommand\kiloohm{\kilo\ohm} % correct SI spelling
+\newcommand\kilohm{\kilo\ohm} % &quot;American&quot; spelling used in siunitx
+\newcommand\megaohm{\mega\ohm} % correct SI spelling
+\newcommand\megohm{\mega\ohm} % &quot;American&quot; spelling used in siunitx
+%
+% Capacitance
+\newcommand\farad{\unit{F}}
+\newcommand\F{\farad}
+\newcommand\microfarad{\micro\farad}
+\newcommand\muF{\micro\farad}
+%
+% Inductance
+\newcommand\henry{\unit{H}}
+\newcommand\H{\henry}
+\newcommand\millihenry{\milli\henry}
+\newcommand\mH{\milli\henry}
+%
+% Power
+\newcommand\watt{\unit{W}}
+\newcommand\W{\watt}
+\newcommand\milliwatt{\milli\watt}
+\newcommand\mW{\milli\watt}
+\newcommand\kilowatt{\kilo\watt}
+\newcommand\kW{\kilo\watt}
+%
+% Energy
+\newcommand\joule{\unit{J}}
+\newcommand\J{\joule}
+%
+% Composite units
+%
+% Torque
+\newcommand\ozin{\unit{\ounce}\,\unit{in}}
+\newcommand\newtonmeter{\unit{\newton\,\meter}}
+%
+% Pressure
+\newcommand\psf{\unit{psf}}  % pounds per square foot
+\newcommand\pcf{\unit{pcf}}  % pounds per cubic foot
+\newcommand\pascal{\unit{Pa}}
+\newcommand\Pa{\pascal}
+\newcommand\ksi{\unit{ksi}} % kilopound per square inch
+\newcommand\bar{\unit{bar}}
+\end{aligned}\end{align} \]</div>
+<p><span class="raw-html"></div></span></p>
+<p>Dec 18, 2026 | 4467 words | 45 min read</p>
+<section class="tex2jax_ignore mathjax_ignore" id="ai-tic-tac-toe">
+<span id="pd-m2-ind-1"></span><h1><span class="section-number">2.1. </span>AI: Tic Tac Toe<a class="headerlink" href="#ai-tic-tac-toe" title="Link to this heading">#</a></h1>
+<p>Work with your team to turn a familiar game into a decision system that another person can follow. Design a strategy, document games, test your instructions against other teams, and revise your algorithm using evidence. Then explain how this process connects to machine learning and large language models (LLMs).</p>
+<p>Your goal is to develop a strategy that avoids losing and to explain why it works. Winning every game cannot be guaranteed: if both players play perfectly, Tic Tac Toe ends in a draw. Report wins, draws, and losses honestly.</p>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading">#</a></h2>
+<section id="activity-sequence">
+<h3>Activity Sequence<a class="headerlink" href="#activity-sequence" title="Link to this heading">#</a></h3>
+<p>The table below outlines the six parts of this activity, the work you will complete, and the evidence you should document throughout the activity.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-activity-sequence">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Your Work</p></th>
+<th class="head"><p>Evidence to Keep</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><ol class="arabic simple">
+<li><p>Explore</p></li>
+</ol>
+</td>
+<td><p>Play and identify decisions.</p></td>
+<td><p>Notes on patterns and goals.</p></td>
+</tr>
+<tr class="row-odd"><td><ol class="arabic simple" start="2">
+<li><p>Represent and Design</p></li>
+</ol>
+</td>
+<td><p>Label the board; write and peer test Version 1 of your algorithm.</p></td>
+<td><p>Labeling key and initial algorithm.</p></td>
+</tr>
+<tr class="row-even"><td><ol class="arabic simple" start="3">
+<li><p>Explain Your Thinking</p></li>
+</ol>
+</td>
+<td><p>Discuss the four computational thinking practices.</p></td>
+<td><p>Initial written reflection and team recording.</p></td>
+</tr>
+<tr class="row-odd"><td><ol class="arabic simple" start="4">
+<li><p>Tournament</p></li>
+</ol>
+</td>
+<td><p>Exchange algorithms; complete four opening rounds and participate in the class bracket.</p></td>
+<td><p>Move-by-move records toward the required 40 games.</p></td>
+</tr>
+<tr class="row-even"><td><ol class="arabic simple" start="5">
+<li><p>Evaluate and Revise</p></li>
+</ol>
+</td>
+<td><p>Analyze results; improve rules and outcome detection.</p></td>
+<td><p>40 game records, results summary, final algorithm, and revision notes.</p></td>
+</tr>
+<tr class="row-odd"><td><ol class="arabic simple" start="6">
+<li><p>Connect and Reflect</p></li>
+</ol>
+</td>
+<td><p>Explain connections to machine learning and large language models.</p></td>
+<td><p>Final written reflection, sources, and AI use disclosure.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="computational-thinking-and-the-reason-for-this-activity">
+<h3>Computational thinking and the reason for this activity<a class="headerlink" href="#computational-thinking-and-the-reason-for-this-activity" title="Link to this heading">#</a></h3>
+<p>Computational thinking means expressing a problem and its solution clearly enough that a person or computer can carry out the process. It extends beyond writing code (Wing, 2006). You practice it here by making decisions visible and repeatable.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-computational-thinking">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Practice</p></th>
+<th class="head"><p>Plain Language Explanation</p></th>
+<th class="head"><p>Example in This Activity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Decomposition</p></td>
+<td><p>Break a problem into manageable tasks.</p></td>
+<td><p>Separate choosing a move, checking legality, updating the board, and checking the result.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Pattern Recognition</p></td>
+<td><p>Notice recurring structures.</p></td>
+<td><p>Recognize two matching marks with an empty square in the same line, including rotated cases.</p></td>
+</tr>
+<tr class="row-even"><td><p>Abstraction</p></td>
+<td><p>Keep the information needed for a decision.</p></td>
+<td><p>Represent nine cells as X, O, or empty; omit names and drawing styles.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Algorithm Design</p></td>
+<td><p>Organize precise instructions in a usable order.</p></td>
+<td><p>State which condition to check first, what action to take, and how to resolve equal choices.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These four practices match the framework used by Guadalupe Carmona, Beatriz Galarza-Tohen, and Gonzalo Martinez-Medina (2022). Their exploratory study examined computational and critical thinking in collaborative Tic Tac Toe problem solving. In this activity, your discussion and written work make those connections visible.</p>
+</section>
+<section id="why-begin-without-a-computer">
+<h3>Why begin without a computer?<a class="headerlink" href="#why-begin-without-a-computer" title="Link to this heading">#</a></h3>
+<p>You already know how to place a mark, but explaining every decision is harder. Paper play lets you focus on the problem before managing programming syntax or prompting an AI system. When another person cannot follow your instructions, you have found information your algorithm needs to make explicit.</p>
+<p>Eric Hamilton, Richard Lesh, Frank Lester, and Michael Brilleslyper (2008) describe model eliciting activities as team problems in which students express and repeatedly revise conceptual models. This activity uses that approach: your model is the written decision process, and peer testing reveals where it needs improvement.</p>
+</section>
+<section id="computational-thinking-and-critical-thinking">
+<h3>Computational thinking and critical thinking<a class="headerlink" href="#computational-thinking-and-critical-thinking" title="Link to this heading">#</a></h3>
+<p>Computational thinking helps you specify the process. Critical thinking helps you evaluate the process and the evidence behind your claims. For example, identifying a recurring board pattern supports a rule; checking whether that rule fails against a different opponent tests the rule’s reliability.</p>
+</section>
+</section>
+<section id="instructions">
+<h2>Instructions<a class="headerlink" href="#instructions" title="Link to this heading">#</a></h2>
+<section id="part-1-explore-the-game">
+<h3>Part 1. Explore the game<a class="headerlink" href="#part-1-explore-the-game" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Play several practice games with your teammates. Use a 3 × 3 board. X moves first, players alternate turns, and each move places one mark in an empty cell.</p></li>
+<li><p>End a game when a player has three marks in a row, column, or diagonal, or when the board is full with no winner. Do not make additional moves after the game ends.</p></li>
+<li><p>Discuss which decisions helped you win or avoid losing. Notice immediate threats, choices that create later opportunities, and situations with several possible moves.</p></li>
+<li><p>Agree on the goal: avoid losing while taking available opportunities to win. Keep notes on ideas you want to test.</p></li>
+</ol>
+</section>
+<section id="part-2a-create-a-labeling-system">
+<h3>Part 2A. Create a labeling system<a class="headerlink" href="#part-2a-create-a-labeling-system" title="Link to this heading">#</a></h3>
+<p>Design your own system using rows and columns, consecutive numbers, or another unambiguous convention. Keep the orientation fixed. The following is an example you may adapt, not a required solution.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Top row</p></th>
+<th class="head"><p>Middle row</p></th>
+<th class="head"><p>Bottom row</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1,2,3</p></td>
+<td><p>4,5,6</p></td>
+<td><p>7,8,9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Write a key that shows the layout and defines X, O, and empty. A board state is the arrangement of marks at a particular moment. The legal action space is the set of empty cells where the current player may move. Each legal move changes the board state.</p>
+</section>
+<section id="part-2b-write-and-test-algorithm-version-1">
+<h3>Part 2B. Write and test Algorithm Version 1<a class="headerlink" href="#part-2b-write-and-test-algorithm-version-1" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Write ordered instructions for selecting a move from any legal board state. Explain the conditions for each instruction and how to choose between equally suitable cells.</p></li>
+<li><p>Include instructions for starting a game, taking a turn, rejecting an occupied cell, and stopping when the game ends. Avoid vague instructions such as “make the best move.”</p></li>
+<li><p>Play within your team using only the written instructions. Record where a player needed to guess or add an unwritten rule. Correct ambiguities and save this first tested version.</p></li>
+<li><p>Exchange instructions with a neighboring team. Ask them to execute your algorithm without coaching. Note questions, conflicting instructions, and board states your rules do not cover.</p></li>
+<li><p>Keep Version 1 and peer feedback. Label later changes separately so your learning process remains visible.</p></li>
+</ol>
+<p>What you are learning: a machine can only act on the representation and instructions it receives. A rule that feels obvious to an experienced player may still be incomplete when another person tries to execute it.</p>
+</section>
+<section id="part-3-initial-reflection-and-recorded-discussion">
+<h3>Part 3. Initial reflection and recorded discussion<a class="headerlink" href="#part-3-initial-reflection-and-recorded-discussion" title="Link to this heading">#</a></h3>
+<p>Record your team discussion as directed in class. Identify team members at the beginning and make sure everyone contributes. Focus on explaining your reasoning and giving specific examples.</p>
+<ul class="simple">
+<li><p>Explain how you developed Version 1. Give one specific example of each computational thinking practice from your own work.</p></li>
+<li><p>Describe how the labeling system lets someone reconstruct a game and identify its outcome.</p></li>
+<li><p>Discuss what repeats when you play and document many games. Relate your observations to the class explanation or video on learning from experience.</p></li>
+<li><p>Summarize the discussion in an initial written reflection. Identify one weakness or untested claim in your algorithm.</p></li>
+</ul>
+</section>
+<section id="part-4-tournament-of-algorithms">
+<h3>Part 4. Tournament of algorithms<a class="headerlink" href="#part-4-tournament-of-algorithms" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Exchange algorithms with the team at the neighboring table, following the instructor’s pairing directions. Clearly identify which algorithm is being executed in every game.</p></li>
+<li><p>Play four opening rounds. Follow the assigned written algorithm, rather than silently replacing it with personal intuition. Record every move and result.</p></li>
+<li><p>Rotate players so that each team member plays at least once across the activity. Record whether your team was X or O in each game.</p></li>
+<li><p>Winning teams from neighboring table pairs advance to play nearby winners. Continue with the class bracket until one final winner remains, following instructor directions.</p></li>
+<li><p>If a game is drawn, an algorithm is ambiguous, or a move is illegal, document the issue and ask the instructor how to proceed. Follow the instructor’s tie breaking directions for the class bracket.</p></li>
+<li><p>Count tournament games toward your 40 game dataset only when complete move records are available. Complete additional documented games as needed to reach 40.</p></li>
+</ol>
+<p>The four opening rounds are one stage of the tournament; they do not replace the requirement to document 40 games. Teams that leave the bracket should continue collecting games under the instructor’s arrangements.</p>
+<section id="document-the-game-not-only-the-score">
+<h4>Document the game, not only the score<a class="headerlink" href="#document-the-game-not-only-the-score" title="Link to this heading">#</a></h4>
+<p>Keep a game ID, algorithm version, opponent, team symbol, ordered move sequence, and final result from your team’s perspective. Note ambiguous instructions and illegal moves separately. If you change an algorithm during testing, assign a new version and identify the first game using it.</p>
+<p>What you are learning: testing against another team checks whether your instructions transfer to a new user and opponent. Winning the tournament is different from demonstrating that a strategy cannot lose.</p>
+</section>
+</section>
+<section id="part-5-build-the-dataset-evaluate-results-and-revise">
+<h3>Part 5: Build the dataset, evaluate results, and revise<a class="headerlink" href="#part-5-build-the-dataset-evaluate-results-and-revise" title="Link to this heading">#</a></h3>
+<section id="complete-a-reproducible-record-of-40-games">
+<h4>Complete a reproducible record of 40 games<a class="headerlink" href="#complete-a-reproducible-record-of-40-games" title="Link to this heading">#</a></h4>
+<p>Your record must let a reader reconstruct each game. Use your own labeling convention consistently. Record the player’s mark with every move, or define a notation that makes alternating players unambiguous. Here is one illustrative record, not a game to include in your dataset.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-example-game-record">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Game and Version</p></th>
+<th class="head"><p>Opponent and Role</p></th>
+<th class="head"><p>Move Sequence</p></th>
+<th class="head"><p>Outcome</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Example only; V1</p></td>
+<td><p>Team B; your team is X</p></td>
+<td><p>X1, O4, X2, O5, X3</p></td>
+<td><p>Win for your team; X completes the top row.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Add a notes column or linked notes when needed. Keep the original records even when they reveal a failure. Do not fabricate missing moves or count a replay as the original game.</p>
+</section>
+<section id="define-how-the-system-recognizes-outcomes">
+<h4>Define how the system recognizes outcomes<a class="headerlink" href="#define-how-the-system-recognizes-outcomes" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p>List every winning line using your cell labels. With the example numbering, they are (1,2,3), (4,5,6), (7,8,9), (1,4,7), (2,5,8), (3,6,9), (1,5,9), and (3,5,7).</p></li>
+<li><p>After each move, check whether any line contains three X marks or three O marks. Identify the winner and stop.</p></li>
+<li><p>If nobody has won and all nine cells are occupied, record a draw. Otherwise, the game continues. Check for a winner before declaring a full board a draw.</p></li>
+<li><p>If you use a score, define it from your team’s perspective. For example, win = +1, draw = 0, loss = −1. A score is feedback; it is not a learning algorithm by itself.</p></li>
+</ol>
+</section>
+<section id="analyze-and-improve-your-algorithm">
+<h4>Analyze and improve your algorithm<a class="headerlink" href="#analyze-and-improve-your-algorithm" title="Link to this heading">#</a></h4>
+<ol class="arabic simple">
+<li><p>Summarize wins, draws, and losses. Calculate each rate as its count divided by completed games, multiplied by 100%. Separate results by algorithm version so that revisions do not hide earlier failures.</p></li>
+<li><p>Choose specific game IDs that reveal an ambiguity, a missed opportunity, or a successful decision. Explain which board state and rule mattered.</p></li>
+<li><p>Write a final algorithm that addresses the identified problems. Include your board key, move selection rules, priority order, tie handling among equal choices, and outcome detection.</p></li>
+<li><p>Add a short revision record: original rule, evidence from a game, change made, and reason. Test revised rules on the problematic positions and document the result.
+A win rate can change because opponents or starting roles changed. Forty recorded games provide useful evidence, but do not prove that every possible board state is handled. Avoid calling a strategy unbeatable unless you can justify that stronger claim.</p></li>
+</ol>
+</section>
+</section>
+<section id="part-6-final-reflection-and-submission">
+<h3>Part 6: Final reflection and submission<a class="headerlink" href="#part-6-final-reflection-and-submission" title="Link to this heading">#</a></h3>
+<section id="final-reflection-prompt">
+<h4>Final reflection prompt<a class="headerlink" href="#final-reflection-prompt" title="Link to this heading">#</a></h4>
+<p>Explain how your team moved from knowing how to play Tic Tac Toe to creating, testing, and improving a decision system. Use specific evidence from your algorithm versions and game IDs. Explain which parts of your experience model machine learning and where the comparison to LLM training breaks down.</p>
+<p>Organize your response around the following points. Write in your own words. Use enough detail to address every point with evidence.</p>
+<ol class="arabic simple">
+<li><p>Computational thinking: Give one example each of decomposition, pattern recognition, abstraction, and algorithm design from your team’s process.</p></li>
+<li><p>Representation: Explain your labeling system and how someone can reconstruct a board, identify legal moves, and determine a win, draw, or loss.</p></li>
+<li><p>Evidence and revision: Reference at least two of your recorded games. Explain a rule you changed or retained, the evidence supporting that decision, and the limitations of your testing.</p></li>
+<li><p>Learning mechanism: Identify who or what learned. What changed, and what procedure changed it? Explain why recording 40 games alone does not train a machine.</p></li>
+<li><p>LLM comparison: Explain next token pretraining, supervised fine tuning, preference/reward feedback, and inference in simple terms. Identify two useful similarities and two important differences between the game and LLM training.</p></li>
+<li><p>Engineering judgment: If an LLM claimed your algorithm could never lose, what would you check before accepting the claim? State one lesson that transfers to an engineering problem.</p></li>
+<li><p>Communication and AI use: Describe your team’s contributions and any LLM assistance. Include the disclosure described on the preceding page, and cite the readings you use.</p></li>
+</ol>
+</section>
+<section id="submission-checklist">
+<h4>Submission checklist<a class="headerlink" href="#submission-checklist" title="Link to this heading">#</a></h4>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-submission-checklist">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Include</p></th>
+<th class="head"><p>Check Before Submitting</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Initial Algorithm and Labeling Key</p></td>
+<td><p>Version 1 is preserved and readable; include the peer feedback.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Initial Reflection</p></td>
+<td><p>Explains your process through the four computational thinking practices.</p></td>
+</tr>
+<tr class="row-even"><td><p>Recorded Team Discussion</p></td>
+<td><p>Accessible recording; every member contributes and can be heard clearly.</p></td>
+</tr>
+<tr class="row-odd"><td><p>40 Game Records</p></td>
+<td><p>Move sequences, outcomes, roles, and algorithm versions can be reconstructed.</p></td>
+</tr>
+<tr class="row-even"><td><p>Final Algorithm and Revision Notes</p></td>
+<td><p>Clear move selection and outcome detection; changes are supported by game evidence.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Final Written Reflection and Disclosure</p></td>
+<td><p>All reflection points addressed in your own words; sources and AI use acknowledged.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Submit the team materials through the activity link in Brightspace, using the posted deadline and file upload directions. Label files with your team identifier and part name. If your recording is a link, verify that the teaching team can open it. Keep a copy of your submission.</p>
+<p>Quality standard: another reader should be able to execute your final algorithm, reconstruct your games, trace your revisions, and distinguish what your team did from what an AI tool contributed.</p>
+</section>
+</section>
+</section>
+<section id="machine-learning-what-the-game-models">
+<h2>Machine learning: What the game models<a class="headerlink" href="#machine-learning-what-the-game-models" title="Link to this heading">#</a></h2>
+<p>Artificial intelligence is a broad area concerned with systems that perform tasks such as making decisions. Machine learning is an approach in which a system changes a model using data. A fixed Tic Tac Toe algorithm may select useful moves without learning from any previous game.</p>
+<section id="rules-examples-feedback-and-updates">
+<h3>Rules, examples, feedback, and updates<a class="headerlink" href="#rules-examples-feedback-and-updates" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-machine-learning-concepts">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Concept</p></th>
+<th class="head"><p>Connection to Tic Tac Toe</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>State and Action</p></td>
+<td><p>The board is the state. Choosing a legal empty cell is an action.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dataset</p></td>
+<td><p>Recorded board states, moves, and outcomes supply examples for analysis.</p></td>
+</tr>
+<tr class="row-even"><td><p>Policy or Model</p></td>
+<td><p>A rule list or learned scoring system selects the next move.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Feedback</p></td>
+<td><p>A win, draw, or loss provides information about the result of play.</p></td>
+</tr>
+<tr class="row-even"><td><p>Update Rule</p></td>
+<td><p>A defined procedure changes rules, scores, or parameters using evidence.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Evaluation</p></td>
+<td><p>New games check whether a revised strategy works beyond earlier examples.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In reinforcement learning, an agent interacts with an environment and adjusts behavior in response to reward. Tic Tac Toe offers a small example: select a move, observe the next state, and eventually receive an outcome. A computer would need a programmed update method to learn from those outcomes (Sutton &amp; Barto, 2018).</p>
+</section>
+<section id="what-actually-changes-in-this-activity">
+<h3>What actually changes in this activity?<a class="headerlink" href="#what-actually-changes-in-this-activity" title="Link to this heading">#</a></h3>
+<p>When your team reads the log and rewrites instructions, people are learning and revising a rule system. This models parts of a learning cycle, but no computer learns automatically unless you implement a procedure that updates its model from data. Playing more games or saving a spreadsheet does not, by itself, train a model.</p>
+<p>One complete game is one experience, also called an episode in reinforcement learning. It contains multiple decisions. Depending on the learning method, an individual training example may be one board and move, or a longer sequence. An LLM does not normally treat a whole game as one next token training example.</p>
+</section>
+<section id="why-data-quality-and-variety-matter">
+<h3>Why data quality and variety matter<a class="headerlink" href="#why-data-quality-and-variety-matter" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Repeated games against one predictable opponent may produce a strategy that fails against a different opponent. This illustrates limited generalization.</p></li>
+<li><p>Incorrect or missing moves and outcomes make the dataset less trustworthy.</p></li>
+<li><p>More games create more opportunities to learn only when the data are useful and an effective update procedure uses them. Improvement is not guaranteed.</p></li>
+<li><p>Keep some new situations for evaluation after revision. Replaying only games used to design a strategy can give an overly optimistic impression.</p></li>
+</ul>
+<p>What you are learning: a learning claim needs three things you can identify: data, a mechanism that changes the model, and evidence from evaluation. These distinctions will help you question claims about AI in engineering.</p>
+</section>
+</section>
+<section id="llm-training-how-a-language-model-learns">
+<h2>LLM training: How a language model learns<a class="headerlink" href="#llm-training-how-a-language-model-learns" title="Link to this heading">#</a></h2>
+<p>A large language model produces text using patterns encoded in a neural network, a system of connected numerical operations with settings learned from data. Its output units are tokens, which can be words, parts of words, punctuation, or other symbols. The overview below describes a common training pathway. Exact datasets and training methods vary across models.</p>
+<section id="prepare-data-and-represent-tokens">
+<h3>1. Prepare data and represent tokens<a class="headerlink" href="#prepare-data-and-represent-tokens" title="Link to this heading">#</a></h3>
+<p>Developers collect and prepare large datasets, commonly including text and code. They filter, clean, and organize examples, and convert text into token IDs. Poor quality, narrow, or repetitive data can limit the resulting model. Your game log illustrates why consistent representation and useful examples matter (Radford et al., 2019).</p>
+</section>
+<section id="pretrain-with-next-token-prediction">
+<h3>2. Pretrain with next token prediction<a class="headerlink" href="#pretrain-with-next-token-prediction" title="Link to this heading">#</a></h3>
+<p>In a common form of pretraining, the model receives preceding tokens and predicts the next token. The actual next token in the training text supplies a target. A loss function measures prediction error. Optimization updates numerical parameters, the model’s adjustable settings. Gradients indicate how those settings should change to reduce the loss. This happens across many batches of examples. The target comes from the text itself, so this is called self supervised learning (Radford et al., 2019).</p>
+<p>For example, after “The player placed X in the”, several continuations are possible. The training task concerns the next token in that example. It does not directly award a point for winning Tic Tac Toe. Learning to predict language and learning a game policy have different objectives.</p>
+</section>
+<section id="use-context-through-attention">
+<h3>3. Use context through attention<a class="headerlink" href="#use-context-through-attention" title="Link to this heading">#</a></h3>
+<p>Many LLMs use transformer architectures. Attention lets the network weigh relationships among tokens in context. This helps represent dependencies across a passage. It is a numerical mechanism, not a person paying attention to a game (Vaswani et al., 2017).</p>
+</section>
+<section id="refine-behavior-after-pretraining">
+<h3>4. Refine behavior after pretraining<a class="headerlink" href="#refine-behavior-after-pretraining" title="Link to this heading">#</a></h3>
+<p>Post training may include supervised fine tuning on examples of desired responses. Preference based methods may then compare candidate answers. In reinforcement learning from human feedback (RLHF), human rankings can train a reward model that guides further optimization. Ouyang et al. (2022) document this sequence for InstructGPT; it is an example, not a universal recipe for every LLM.</p>
+<p>Your team’s judgments about better moves offer an analogy for feedback. However, a game result is a rule based outcome, while a human preference can be subjective. A preferred answer can still be wrong. Some systems also use automated or verifiable feedback.</p>
+</section>
+<section id="evaluate-and-generate-responses">
+<h3>5. Evaluate and generate responses<a class="headerlink" href="#evaluate-and-generate-responses" title="Link to this heading">#</a></h3>
+<p>Evaluation checks performance on tasks and examples beyond the data used to adjust a model. At inference time, a trained model uses a prompt and its learned parameters to generate tokens. The GPT-3 study distinguishes this use of examples in a prompt from updating parameters through training (Brown et al., 2020).</p>
+<p>A fluent response is not proof of a correct game strategy or engineering result. Validate claims with the board, the rules, calculations, or reliable sources. Do not assume that a model’s training objective guarantees truth.</p>
+</section>
+</section>
+<section id="comparing-the-game-with-llms-and-using-ai-responsibly">
+<h2>Comparing the game with LLMs and using AI responsibly<a class="headerlink" href="#comparing-the-game-with-llms-and-using-ai-responsibly" title="Link to this heading">#</a></h2>
+<p>The game is a useful analogy for representations, data, feedback, and evaluation. It is not a small version of the entire LLM training process. The comparisons below are teaching analogies built from the preceding sources.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-llm-comparison">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 35.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>Tic Tac Toe Activity</p></th>
+<th class="head"><p>LLM Connection and Limit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Input Representation</p></td>
+<td><p>Nine cells and the current player.</p></td>
+<td><p>Tokens and context; a text description may omit board information.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Decision</p></td>
+<td><p>Choose one legal move.</p></td>
+<td><p>Generate a sequence of tokens; fluent text can describe an illegal move.</p></td>
+</tr>
+<tr class="row-even"><td><p>Objective</p></td>
+<td><p>Avoid losing; take opportunities to win.</p></td>
+<td><p>Pretraining predicts tokens; later stages may optimize other criteria.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Feedback</p></td>
+<td><p>Game outcomes and peer checks.</p></td>
+<td><p>Training targets, demonstrations, and sometimes preference or reward signals.</p></td>
+</tr>
+<tr class="row-even"><td><p>What Changes</p></td>
+<td><p>People revise the written algorithm.</p></td>
+<td><p>Training adjusts numerical parameters through an optimization process.</p></td>
+</tr>
+<tr class="row-odd"><td><p>New Information</p></td>
+<td><p>A revised rule changes later play.</p></td>
+<td><p>Prompt examples can change the response without changing model parameters.</p></td>
+</tr>
+<tr class="row-even"><td><p>Reliability</p></td>
+<td><p>Check new opponents and board states.</p></td>
+<td><p>Check new tasks, valid evidence, and errors beyond polished wording.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="prompting-is-different-from-training">
+<h3>Prompting is different from training<a class="headerlink" href="#prompting-is-different-from-training" title="Link to this heading">#</a></h3>
+<p>Suppose you paste three game records into a chat and ask the model to notice patterns. It uses those records as context for its response. This is an example of in context use, not evidence that you have permanently retrained the model. Correcting a response can help within that context without changing its underlying weights (Brown et al., 2020; Dong et al., 2024).</p>
+<p>Fine tuning is a separate training process that updates parameters. Product memory or retrieval of saved information is also different from parameter training. Whether a provider later uses a conversation in a training pipeline depends on the service and settings; simply chatting does not establish that an update occurred.</p>
+</section>
+<section id="allowed-ai-support-for-this-activity">
+<h3>Allowed AI support for this activity<a class="headerlink" href="#allowed-ai-support-for-this-activity" title="Link to this heading">#</a></h3>
+<p>You may use an LLM to help explain the connection to machine learning. Complete your initial reasoning, algorithm, and game records with your team. If you use an LLM for the explanation, check it against the sources in this guide and write the reflection in your own words. Do not invent games or submit an AI generated reflection as your own work.</p>
+<p>Example prompt: “We wrote Tic Tac Toe rules, recorded games, and revised the rules ourselves. Explain how this illustrates data and feedback. Clearly distinguish human revision, reinforcement learning, LLM pretraining, and using examples in a prompt. Do not write our reflection.”</p>
+<p>Keep a short disclosure: tool/model used, date, purpose, suggestion considered, how you checked it, and what your team accepted, changed, or rejected. If you used no LLM, state that. Do not upload personal information or restricted course materials to an external AI service.</p>
+</section>
+</section>
+<section id="deliverables-and-rubric">
+<h2>Deliverables and Rubric<a class="headerlink" href="#deliverables-and-rubric" title="Link to this heading">#</a></h2>
+<section id="what-to-submit">
+<h3>What to Submit<a class="headerlink" href="#what-to-submit" title="Link to this heading">#</a></h3>
+<p>Submit one team package to Gradescope by the posted deadline. Include all six items below. Put your team identifier and member names on the written work. Label each section or file to match the rubric; check that the teaching team can open the recording.</p>
+<p>No MATLAB code is required. Grades reflect the quality of your reasoning, documentation, and evaluation; tournament wins do not earn additional points.</p>
+</section>
+<section id="rubric">
+<h3>Rubric<a class="headerlink" href="#rubric" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table" id="ai1-grading-rubric">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 65.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Deliverable</p></th>
+<th class="head"><p>Criteria for Full Credit</p></th>
+<th class="head"><p>Points</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Initial Algorithm and Labeling Key</strong></p></td>
+<td><ul class="simple">
+<li><p>Board layout and notation are unambiguous (1).</p></li>
+<li><p>Ordered move rules include priorities and equal choice handling (1).</p></li>
+<li><p>Legal moves and stopping conditions are stated (1).</p></li>
+<li><p>Version 1 and neighboring team feedback are preserved (1).</p></li>
+</ul>
+</td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Initial Reflection and Team Recording</strong></p></td>
+<td><ul class="simple">
+<li><p>In the written initial reflection, explain decomposition, pattern recognition, abstraction, and algorithm design with one specific example of each from your team’s work (1 each; 4 total).</p></li>
+<li><p>Submit an accessible recording in which every member contributes to explaining the reasoning (1).</p></li>
+</ul>
+</td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Record of 40 Games and Results</strong></p></td>
+<td><ul class="simple">
+<li><p>Document 40 actual games (2).</p></li>
+<li><p>Move sequences and outcomes are accurate and allow reconstruction (2).</p></li>
+<li><p>Each record identifies game ID, algorithm version, opponent, and team symbol (1).</p></li>
+<li><p>Summarize wins, draws, losses, and rates by version (1).</p></li>
+</ul>
+<p>Include tournament games and additional games as needed.</p>
+</td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Final Algorithm and Revision Notes</strong></p></td>
+<td><ul class="simple">
+<li><p>Provide clear move selection rules, priorities, and equal choice handling (2).</p></li>
+<li><p>Correctly identify wins, draws, losses, and when play stops (2).</p></li>
+<li><p>Trace revisions to specific game evidence and report checks of revised rules (2).</p></li>
+</ul>
+<p>Keep both algorithm versions.</p>
+</td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>5. Final Written Reflection</strong></p></td>
+<td><ul class="simple">
+<li><p>Use at least two game IDs to explain decisions and testing limitations (2).</p></li>
+<li><p>Distinguish human rule revision from machine learning and explain why data collection alone is not training (2).</p></li>
+<li><p>Explain LLM pretraining, fine-tuning, preference/reward feedback, and inference, with two similarities and two differences from the game (2).</p></li>
+<li><p>Explain how you would verify an AI claim and transfer the lesson to engineering (1).</p></li>
+</ul>
+</td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>6. Sources and AI Use Disclosure</strong></p></td>
+<td><ul class="simple">
+<li><p>Identify the AI tool/model, date, and purpose, or explicitly state that no AI was used (1).</p></li>
+<li><p>Cite readings used and, if AI was used, describe verification and what you accepted, changed, or rejected (1).</p></li>
+</ul>
+<p>Write reflections in your own words. No AI use is required for full credit.</p>
+</td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total</strong></p></td>
+<td></td>
+<td><p><strong>30</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="how-partial-credit-works">
+<h3>How partial credit works<a class="headerlink" href="#how-partial-credit-works" title="Link to this heading">#</a></h3>
+<p>For each scored criterion, award full points for accurate, complete evidence; half points for partially correct or incomplete evidence; and zero for missing or incorrect evidence. For the 2 points allocated to the number of games, award 2 × (documented games ÷ 40), capped at 2. Round only the final total to one decimal place.</p>
+<p>Check before submitting: both algorithms, labeling key, initial reflection, recording, 40 game log and summary, revision notes, final reflection, sources, and AI disclosure.</p>
+</section>
+</section>
+<section id="references-and-further-reading">
+<h2>References and further reading<a class="headerlink" href="#references-and-further-reading" title="Link to this heading">#</a></h2>
+<p>Read the explanations in this guide first. These sources provide the scholarly basis and options for deeper study. The class slide deck provides the activity requirements; the LLM comparison and detailed student guidance extend those slides.</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.cs.cmu.edu/~CompThink/papers/Wing06.pdf">Wing, J. M. (2006). Computational thinking. <em>Communications of the ACM, 49</em>(3), 33–35.</a></p>
+<ul>
+<li><p>Foundational explanation of computational thinking beyond programming.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://advances.asee.org/wp-content/uploads/vol01/issue02/papers/aee-vol01-issue02-p06.pdf">Hamilton, E., Lesh, R., Lester, F., &amp; Brilleslyper, M. (2008). Model-Eliciting Activities (MEAs) as a bridge between engineering education research and mathematics education research. <em>Advances in Engineering Education, 1</em>(2), 1–25.</a></p>
+<ul>
+<li><p>Explains model development and iterative revision in team problem solving.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://doi.org/10.1007/978-3-030-93859-8_23">Carmona, G., Galarza-Tohen, B., &amp; Martinez-Medina, G. (2022). Exploring interactions between computational and critical thinking in model-eliciting activities through epistemic network analysis. In B. Wasson &amp; S. Zörgő (Eds.), <em>Advances in Quantitative Ethnography</em> (pp. 346–361). Springer.</a></p>
+<ul>
+<li><p>Research on team reasoning during the Tic Tac Toe model-eliciting activity.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://mitpress.mit.edu/9780262039246/reinforcement-learning/">Sutton, R. S., &amp; Barto, A. G. (2018). <em>Reinforcement learning: An introduction</em> (2nd ed.). MIT Press.</a></p>
+<ul>
+<li><p>Background on agents, actions, rewards, and learning from interaction.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., &amp; Sutskever, I. (2019). <em>Language models are unsupervised multitask learners</em>. OpenAI technical report.</a></p>
+<ul>
+<li><p>Primary technical source for language modeling, data, and token prediction.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/1706.03762">Vaswani, A., et al. (2017). Attention is all you need. <em>Advances in Neural Information Processing Systems, 30</em>.</a></p>
+<ul>
+<li><p>Introduces the transformer architecture and attention mechanisms.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/2005.14165">Brown, T. B., et al. (2020). Language models are few-shot learners. <em>Advances in Neural Information Processing Systems, 33</em>, 1877–1901.</a></p>
+<ul>
+<li><p>Demonstrates use of prompt examples without parameter updates.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://arxiv.org/abs/2203.02155">Ouyang, L., et al. (2022). Training language models to follow instructions with human feedback. <em>Advances in Neural Information Processing Systems, 35</em>, 27730–27744.</a></p>
+<ul>
+<li><p>Documents demonstrations, preference comparisons, and RLHF for InstructGPT.</p></li>
+</ul>
+</li>
+<li><p><a class="reference external" href="https://doi.org/10.18653/v1/2024.emnlp-main.64">Dong, Q., et al. (2024). A survey on in-context learning. <em>Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing</em>, 1107–1128.</a></p>
+<ul>
+<li><p>Reviews learning from examples supplied in the prompt context.</p></li>
+</ul>
+</li>
+</ul>
+<section id="course-materials">
+<h3>Course Materials<a class="headerlink" href="#course-materials" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Galarza, B. (n.d.). <em>01B and 02A Tic Tac Toe</em> [ENGR 132 lecture slides]. Class presentation, 17 slides.</p>
+<ul>
+<li><p>Primary source for the activity sequence, tournament, and deliverables.</p></li>
+</ul>
+</li>
+<li><p>Carmona, Pate, &amp; Galarza. (2019, February 19). <em>Can machines think?</em> Voz Viviente [Course activity handout].</p>
+<ul>
+<li><p>Background reading supplied in the course. This is an instructional handout, distinct from the peer-reviewed research listed above.</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<section id="gradescope-submission">
+<h2>Gradescope Submission<a class="headerlink" href="#gradescope-submission" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p><strong>Save Deliverables:</strong> Ensure all required assignment files are saved using the
+exact file names and file formats specified in the Deliverables Table. If a
+template file name contains the word <code class="docutils literal notranslate"><span class="pre">template</span></code>, replace only that word with
+your Purdue username.</p>
+<p>Do not submit MATLAB Live Scripts (<code class="docutils literal notranslate"><span class="pre">.mlx</span></code>), MATLAB autosave files (<code class="docutils literal notranslate"><span class="pre">.asv</span></code>),
+MATLAB figure files (<code class="docutils literal notranslate"><span class="pre">.fig</span></code>), or Microsoft Word documents (<code class="docutils literal notranslate"><span class="pre">.docx</span></code>). Submit
+only the files and file formats requested in the Deliverables Table.</p>
+</li>
+<li><p><strong>Navigate to Gradescope:</strong> Log in to Gradescope. From your Dashboard, open the
+assignment.</p></li>
+<li><p><strong>Upload your work:</strong> Select the <strong>Upload</strong> submission method. Drag and drop <strong>all</strong>
+required files (or a compressed <code class="docutils literal notranslate"><span class="pre">.zip</span></code> folder) into Gradescope, and select
+<strong>Upload</strong>.</p></li>
+<li><p><strong>Confirm Submission:</strong> When your upload is successful, you will see a confirmation
+message on your screen and receive an automated email receipt. Review your submission
+in Gradescope to verify that all required files are present, display correctly, and
+match the specifications in the Deliverables Table.</p>
+<p>A successful upload does not guarantee that your files are viewable by the grader.
+If you cannot view a required file in Gradescope, the grader cannot view it either.
+Correct any issues and resubmit before the assignment deadline.</p>
+</li>
+<li><p><strong>Add Team Members (if applicable):</strong> If this is a team assignment, add all team
+members to the submission. Each teammate should confirm they can see the submission
+in their own Gradescope account. For help, visit
+<a class="reference external" href="https://help.gradescope.com/article/m5qz2xsnjy-student-add-group-members">Gradescope’s documentation on adding team members</a>.</p></li>
+<li><p><strong>Review Autograder Results:</strong> Wait a few minutes for the autograder to evaluate the
+relevant files. Scroll down to view any failed test cases. If you need assistance
+interpreting the output or errors, ask your teaching team.</p></li>
+<li><p><strong>Resubmit if Necessary:</strong> You can edit your files and select <strong>Resubmit</strong> as many
+times as you need before the assignment deadline. Only your final, active submission
+is graded. <em>(Note: If you need to resubmit, you must upload <strong>all required files</strong>
+for the assignment again).</em></p></li>
+</ol>
+<p>For a detailed walkthrough, review the official
+<a class="reference external" href="https://guides.gradescope.com/hc/en-us/articles/21865616724749-Submitting-a-Code-assignment">Gradescope Submission Guide</a>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Part_01_ENGR_Skills/M2_AI/tasks/ind_1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../0_overview.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">2. </span>Artificial Intelligence</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ind_2/instructions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">2.2. </span>AI: Traveling Salesman</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activity-sequence">Activity Sequence</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-thinking-and-the-reason-for-this-activity">Computational thinking and the reason for this activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-begin-without-a-computer">Why begin without a computer?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-thinking-and-critical-thinking">Computational thinking and critical thinking</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#instructions">Instructions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-1-explore-the-game">Part 1. Explore the game</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2a-create-a-labeling-system">Part 2A. Create a labeling system</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-2b-write-and-test-algorithm-version-1">Part 2B. Write and test Algorithm Version 1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-3-initial-reflection-and-recorded-discussion">Part 3. Initial reflection and recorded discussion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-4-tournament-of-algorithms">Part 4. Tournament of algorithms</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#document-the-game-not-only-the-score">Document the game, not only the score</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-5-build-the-dataset-evaluate-results-and-revise">Part 5: Build the dataset, evaluate results, and revise</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-a-reproducible-record-of-40-games">Complete a reproducible record of 40 games</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#define-how-the-system-recognizes-outcomes">Define how the system recognizes outcomes</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#analyze-and-improve-your-algorithm">Analyze and improve your algorithm</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#part-6-final-reflection-and-submission">Part 6: Final reflection and submission</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#final-reflection-prompt">Final reflection prompt</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#submission-checklist">Submission checklist</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning-what-the-game-models">Machine learning: What the game models</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rules-examples-feedback-and-updates">Rules, examples, feedback, and updates</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-actually-changes-in-this-activity">What actually changes in this activity?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-data-quality-and-variety-matter">Why data quality and variety matter</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#llm-training-how-a-language-model-learns">LLM training: How a language model learns</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prepare-data-and-represent-tokens">1. Prepare data and represent tokens</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pretrain-with-next-token-prediction">2. Pretrain with next token prediction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-context-through-attention">3. Use context through attention</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refine-behavior-after-pretraining">4. Refine behavior after pretraining</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluate-and-generate-responses">5. Evaluate and generate responses</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparing-the-game-with-llms-and-using-ai-responsibly">Comparing the game with LLMs and using AI responsibly</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#prompting-is-different-from-training">Prompting is different from training</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#allowed-ai-support-for-this-activity">Allowed AI support for this activity</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables-and-rubric">Deliverables and Rubric</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-to-submit">What to Submit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rubric">Rubric</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-partial-credit-works">How partial credit works</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references-and-further-reading">References and further reading</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#course-materials">Course Materials</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradescope-submission">Gradescope Submission</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By <a href="/fall-2026/Appendices/contributors.html">Contributors</a>
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025 All rights reserved..
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

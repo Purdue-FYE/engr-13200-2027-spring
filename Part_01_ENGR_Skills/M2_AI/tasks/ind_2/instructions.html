@@ -1,0 +1,1668 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.2. AI: Traveling Salesman &#8212; Purdue University ENGR 13200</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../../../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../../../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=329e18fc" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../../../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../../../../_static/documentation_options.js?v=a8e58a58"></script>
+    <script src="../../../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../../../../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../../../../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Part_01_ENGR_Skills/M2_AI/tasks/ind_2/instructions';</script>
+    <link rel="icon" href="../../../../_static/avatar.png"/>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" />
+    <link rel="next" title="2.3. AI: EV Charging" href="../ind_3/instructions.html" />
+    <link rel="prev" title="2.1. AI: Tic Tac Toe" href="../ind_1/instructions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="Purdue University ENGR 13200 - Home"/>
+    <script>document.write(`<img src="../../../../_static/logo.png" class="logo__image only-dark" alt="Purdue University ENGR 13200 - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../../../../intro.html">
+                    Welcome to ENGR 13200
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Welcome to ENGR 132</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/course_schedule.html">Course Schedule</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/learning_objectives.html">Learning Objectives</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/meet_the_team.html">Meet Your Instructional Team</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/course_software.html">Course Software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/programming_standards.html">Programming Standards</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/academic_integrity.html">Academic Integrity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/extra_credit.html">Extra Credit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../glue_factory.html">Glue Factory</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">FYE Student Resources</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/help_sessions.html">ENGR 132 Help Sessions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/ebec_studio.html">FYE-EBEC Undergraduate Coding and Debugging Studio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/fye_hub.html">FYE Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/ess.html">Engineering Success Center</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_00_Course_Resources/matlab_onramp.html">MATLAB Onramp</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Course Essentials and Exams</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../M1_Orientation/0_overview.html">1. Course Policies and Exams</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../M1_Orientation/2_inclass_overview.html">1.1. Course Policies Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/ind_1/instructions.html">1.1.1. Course Policies Exploration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/ica_1/instructions.html">1.1.2. ICA: Expectations Exchange</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../M1_Orientation/1_exam-overview.html">1.2. Exams in ENGR 132</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/exam_1/instructions.html">1.2.1. Exam 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../M1_Orientation/tasks/exam_2/instructions.html">1.2.2. Exam 2</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Engineering Practices</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../../0_overview.html">2. Artificial Intelligence</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../ind_1/instructions.html">2.1. AI: Tic Tac Toe</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.2. AI: Traveling Salesman</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ind_3/instructions.html">2.3. AI: EV Charging</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../M3_Teaming/0_overview.html">3. Teaming</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../M3_Teaming/CATME_instructions.html">3.1. CATME</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../M3_Teaming/CodeOfCoop_inst.html">3.2. TM: Code of Cooperation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../M3_Teaming/CodeOfCoop_revisit_inst.html">3.3. TM: Code of Cooperation Revisit</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">MATLAB Skills</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/0_overview.html">4. MATLAB Foundations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/1_preclass_overview.html">4.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/1.1_materials.html">4.1.1. PCMs: MATLAB Foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/tasks/pre_1/instructions.html">4.1.2. PCA: Engineering Calculations in MATLAB</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/2_inclass_overview.html">4.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/tasks/ica_1/instructions.html">4.2.1. ICA: Name</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M1/tasks/ica_2/instructions.html">4.2.2. ICA: Title</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/0_overview.html">5. Data Manipulation and Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/1_preclass_overview.html">5.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/1.1_materials.html">5.1.1. PCMs: Data Manipulation and Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/pre_1/instructions.html">5.1.2. PCA: Array Operations in MATLAB</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/pre_2/instructions.html">5.1.3. PCA: Importing and Visualizing Data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/2_inclass_overview.html">5.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/ica_1/instructions.html">5.2.1. ICA: Team Plan - Data Manipulation and Visualiztion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/ica_2/instructions.html">5.2.2. ICA: Name</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/3_assignment_overview.html">5.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M2/tasks/ind_1/instructions.html">5.3.1. MA: Data Manipulation and Visualization</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/0_overview.html">6. Logic and Modularity</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/1_preclass_overview.html">6.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/1.1_materials.html">6.1.1. PCMs: Logic and Modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/pre_1/instructions.html">6.1.2. PCA: Logic and Selection Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/pre_2/instructions.html">6.1.3. PCA: User-Defined Functions</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/2_inclass_overview.html">6.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/ica_1/instructions.html">6.2.1. ICA: Team Plan - Logic and Modularity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/ica_2/instructions.html">6.2.2. ICA: Title</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/3_assignment_overview.html">6.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M3/tasks/ind_1/instructions.html">6.3.1. MA: Logic and Modularity</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/0_overview.html">7. Looping Structures</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/1_preclass_overview.html">7.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/1.1_materials.html">7.1.1. PCMs: Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/pre_1/instructions.html">7.1.2. PCA: While Loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/pre_2/instructions.html">7.1.3. PCA: For Loops</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/pre_3/instructions.html">7.1.4. PCA: Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/2_inclass_overview.html">7.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ica_1/instructions.html">7.2.1. ICA: Team Plan - Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ica_2/instructions.html">7.2.2. ICA: Team Plan - Nested Structures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/3_assignment_overview.html">7.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ind_1/instructions.html">7.3.1. MA: Looping Structures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M4/tasks/ind_2/instructions.html">7.3.2. MA: Nested Structures</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/0_overview.html">8. Regression and Analysis</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/1_preclass_overview.html">8.1. Pre-Class Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/1.1_materials.html">8.1.1. PCMs: Regression and Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/pre_1/instructions.html">8.1.2. PCA: Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/pre_2/instructions.html">8.1.3. PCA: Non-Linear Regression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/2_inclass_overview.html">8.2. In-Class Activities</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ica_1/instructions.html">8.2.1. ICA: Team Plan - Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ica_2/instructions.html">8.2.2. ICA: Team Plan - Non-Linear Regression</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/3_assignment_overview.html">8.3. Assignments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ind_1/instructions.html">8.3.1. MA: Linear Regression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_02_MATLAB_Skills/M5/tasks/ind_2/instructions.html">8.3.2. MA: Non-Linear Regression</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Team Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/0_overview.html">9. Team Project</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_1/0_overview.html">9.1. Milestone 1 - Project Introduction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_1/clientmemo.html">M1: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_1/ind_instructions.html">M1: Instructions - Individual</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_2/0_overview.html">9.2. Milestone 2 - Brainstorming: Data Handling Methods</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_2/clientmemo.html">M2: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_2/team_instructions.html">M2: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_3/0_overview.html">9.3. Milestone 3 - Brainstorming: Parameter Identification</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_3/team_instructions.html">M3: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_4/0_overview.html">9.4. Milestone 4 - Algorithm Development</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_4/ind_instructions.html">M4: Instructions - Individual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_4/team_instructions.html">M4: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_5/0_overview.html">9.5. Milestone 5 - Algorithm Benchmarking</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_5/clientmemo.html">M5: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_5/team_instructions.html">M5: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_6/0_overview.html">9.6. Milestone 6 - Algorithm Refinement</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_6/ind_instructions.html">M6: Instructions - Individual</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_6/team_instructions.html">M6: Instructions - Team</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_7/0_overview.html">9.7. Milestone 7 - Final Algorithm and Technical Brief</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_7/clientmemo.html">M7: Client Memo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../../Part_03_Team_Project/milestone_7/team_instructions.html">M7: Instructions - Team</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Individual Project</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../../../Part_04_Individual_Project/0_overview.html">10. Individual Project</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/Purdue-ENGR-13200/2026-fall/issues/new?title=Issue%20on%20page%20%2FPart_01_ENGR_Skills/M2_AI/tasks/ind_2/instructions.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button"
+   title="Open an issue"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+
+</a>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>AI: Traveling Salesman</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activity-sequence">Activity Sequence</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understand-the-problem-before-choosing-a-method">1. Understand the problem before choosing a method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-precise-network-language">Use precise network language</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-additional-stops-make-the-problem-harder">Why additional stops make the problem harder</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-begin-unplugged">2. Why begin unplugged?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-thinking-in-this-activity">Computational thinking in this activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scaffolding-building-toward-independent-judgment">Scaffolding: building toward independent judgment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#help-yourself-remember-and-transfer-the-reasoning">Help yourself remember and transfer the reasoning</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a-individual-unplugged-investigation">3. Part A: Individual unplugged investigation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-calculation-record">Route Calculation Record</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#save-these-individual-artifacts">Save these individual artifacts</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dijkstras-algorithm-explanation-and-worked-example">4. Dijkstra’s algorithm: Explanation and worked example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustrative-network-not-the-class-dataset">Illustrative network, not the class dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#translate-the-logic-into-your-handwritten-flowchart">Translate the logic into your handwritten flowchart</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-b-individual-design-and-ai-assisted-matlab">5. Part B: Individual design and AI-assisted MATLAB</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-program-should-report">Your program should report</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimum-verification-checks">Minimum verification checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-c-team-synthesis-and-human-priorities">6. Part C: Team synthesis and human priorities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-individual-approaches">Compare individual approaches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-stakeholder-you-represent">Choose the stakeholder you represent</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-1-context-and-cost-discussion-at-least-10-minutes">Recording 1: Context and cost discussion, at least 10 minutes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-d-cost-function-trade-offs-and-disruption">7. Part D: Cost function, trade-offs, and disruption</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-consistent-method-for-this-activity">One consistent method for this activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-you-must-explain">Limits you must explain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-the-model">Test the model</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-e-ai-recommendation-and-critical-evaluation">8. Part E: AI recommendation and critical evaluation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-2-ai-comparison-and-reflection-at-least-10-minutes">Recording 2: AI comparison and reflection, at least 10 minutes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-optimization-and-learning-are-different">AI, optimization, and learning are different</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-flo-key-skills-and-evidence-of-learning">9. AI-FLO key skills and evidence of learning</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-trade-offs-you-should-be-able-to-explain">The trade-offs you should be able to explain</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables-and-submission-checklist">10. Deliverables and submission checklist</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-this-comparison-table-in-your-analysis">Use this comparison table in your analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-use-and-evidence">AI Use and Evidence</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-use-statement">AI-Use Statement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-recordings">Team Recordings</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#final-reflection-and-references">11. Final reflection and references</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-should-take-away">What you should take away</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#course-sources">Course Sources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#algorithms-and-matlab">Algorithms and MATLAB</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-computational-thinking-and-ai-literacy">Learning, computational thinking, and AI literacy</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-class-video">Optional Class Video</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rubric">Rubric</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scoring-scale-applied-to-each-criterion">Scoring scale applied to each criterion</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradescope-submission">Gradescope Submission</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <p><span class="raw-html"><div class="d-none"></span></p>
+<div class="math notranslate nohighlight">
+\[ \begin{align}\begin{aligned}\newcommand\blank{~\underline{\hspace{1.2cm}}~}\\% Bold symbols (vectors)
+\newcommand\bs[1]{\mathbf{#1}}\\% Differential
+\newcommand\dd[2][]{\mathrm{d}^{#1}{#2}}  % use as \dd, \dd{x}, or \dd[2]{x}\\% Poor man's siunitx
+\newcommand\unit[1]{\mathrm{#1}}
+\newcommand\num[1]{#1}
+\newcommand\qty[2]{#1~\unit{#2}}\\\newcommand\per{/}
+\newcommand\squared{{}^2}
+\newcommand\cubed{{}^3}
+%
+% Scale
+\newcommand\milli{\unit{m}}
+\newcommand\centi{\unit{c}}
+\newcommand\kilo{\unit{k}}
+\newcommand\mega{\unit{M}}
+%
+% Percent
+\newcommand\percent{\unit{\%}}
+%
+% Angle
+\newcommand\radian{\unit{rad}}
+\newcommand\degree{\unit{{\kern-4mu}^\circ}}
+%
+% Time
+\newcommand\second{\unit{s}}
+\newcommand\s{\second}
+\newcommand\minute{\unit{min}}
+\newcommand\hour{\unit{h}}
+%
+% Distance
+\newcommand\meter{\unit{m}}
+\newcommand\m{\meter}
+\newcommand\inch{\unit{in}}
+\newcommand\foot{\unit{ft}}
+%
+% Force
+\newcommand\newton{\unit{N}}
+\newcommand\kip{\unit{kip}} % kilopound in &quot;freedom&quot; units - edit made by Sri
+%
+% Mass
+\newcommand\gram{\unit{g}}
+\newcommand\g{\gram}
+\newcommand\kilogram{\unit{kg}}
+\newcommand\kg{\kilogram}
+\newcommand\grain{\unit{grain}}
+\newcommand\ounce{\unit{oz}}
+%
+% Temperature
+\newcommand\kelvin{\unit{K}}
+\newcommand\K{\kelvin}
+\newcommand\celsius{\unit{{}^\circ C}}
+\newcommand\C{\celsius}
+\newcommand\fahrenheit{\unit{{}^\circ F}}
+\newcommand\F{\fahrenheit}
+%
+% Area
+\newcommand\sqft{\unit{sq\,\foot}}  % square foot
+%
+% Volume
+\newcommand\liter{\unit{L}}
+\newcommand\gallon{\unit{gal}}
+%
+% Frequency
+\newcommand\hertz{\unit{Hz}}
+\newcommand\rpm{\unit{rpm}}
+%
+% Voltage
+\newcommand\volt{\unit{V}}
+\newcommand\V{\volt}
+\newcommand\millivolt{\milli\volt}
+\newcommand\mV{\milli\volt}
+\newcommand\kilovolt{\kilo\volt}
+\newcommand\kV{\kilo\volt}
+%
+% Current
+\newcommand\ampere{\unit{A}}
+\newcommand\A{\ampere}
+\newcommand\milliampereA{\milli\ampere}
+\newcommand\mA{\milli\ampere}
+\newcommand\kiloampereA{\kilo\ampere}
+\newcommand\kA{\kilo\ampere}
+%
+% Resistance
+\newcommand\ohm{\Omega}
+\newcommand\milliohm{\milli\ohm}
+\newcommand\kiloohm{\kilo\ohm} % correct SI spelling
+\newcommand\kilohm{\kilo\ohm} % &quot;American&quot; spelling used in siunitx
+\newcommand\megaohm{\mega\ohm} % correct SI spelling
+\newcommand\megohm{\mega\ohm} % &quot;American&quot; spelling used in siunitx
+%
+% Capacitance
+\newcommand\farad{\unit{F}}
+\newcommand\F{\farad}
+\newcommand\microfarad{\micro\farad}
+\newcommand\muF{\micro\farad}
+%
+% Inductance
+\newcommand\henry{\unit{H}}
+\newcommand\H{\henry}
+\newcommand\millihenry{\milli\henry}
+\newcommand\mH{\milli\henry}
+%
+% Power
+\newcommand\watt{\unit{W}}
+\newcommand\W{\watt}
+\newcommand\milliwatt{\milli\watt}
+\newcommand\mW{\milli\watt}
+\newcommand\kilowatt{\kilo\watt}
+\newcommand\kW{\kilo\watt}
+%
+% Energy
+\newcommand\joule{\unit{J}}
+\newcommand\J{\joule}
+%
+% Composite units
+%
+% Torque
+\newcommand\ozin{\unit{\ounce}\,\unit{in}}
+\newcommand\newtonmeter{\unit{\newton\,\meter}}
+%
+% Pressure
+\newcommand\psf{\unit{psf}}  % pounds per square foot
+\newcommand\pcf{\unit{pcf}}  % pounds per cubic foot
+\newcommand\pascal{\unit{Pa}}
+\newcommand\Pa{\pascal}
+\newcommand\ksi{\unit{ksi}} % kilopound per square inch
+\newcommand\bar{\unit{bar}}
+\end{aligned}\end{align} \]</div>
+<p><span class="raw-html"></div></span></p>
+<p>Dec 18, 2026 | 4737 words | 47 min read</p>
+<section class="tex2jax_ignore mathjax_ignore" id="ai-traveling-salesman">
+<span id="pd-m2-ind-2"></span><h1><span class="section-number">2.2. </span>AI: Traveling Salesman<a class="headerlink" href="#ai-traveling-salesman" title="Link to this heading">#</a></h1>
+<p>Plan a route from West Lafayette to New York City using the class cities dataset. Begin individually with paper and pencil, express your reasoning as an algorithm and flowchart, and then use AI to help implement and test MATLAB code. Work with your team to choose a stakeholder context, balance competing objectives, and evaluate an AI recommendation against your own model.</p>
+<p>The central decision is: What should “best route” mean for the people affected, and what evidence supports your recommendation?</p>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading">#</a></h2>
+<section id="activity-sequence">
+<h3>Activity Sequence<a class="headerlink" href="#activity-sequence" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Your Work</p></th>
+<th class="head"><p>Evidence to Keep</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Individual: Unplugged</strong></p></td>
+<td><p>Draw the network and determine the shortest and fastest routes.</p></td>
+<td><p>Network map, routes, and calculations.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Individual: Technical</strong></p></td>
+<td><p>Develop a flowchart and use AI to implement your design in MATLAB.</p></td>
+<td><p>Handwritten design, AI prompts, code, and test results.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Team: Human Priorities</strong></p></td>
+<td><p>Compare individual designs, select a context, and assign weights.</p></td>
+<td><p>Team code and first recording (minimum 10 minutes).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Team: Modeling and Testing</strong></p></td>
+<td><p>Develop a cost function and evaluate the impact of a disruption.</p></td>
+<td><p>Metrics, constraints, and revised results.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>5. Team: AI Evaluation</strong></p></td>
+<td><p>Ask AI to determine its own priorities and route, then critique its recommendations.</p></td>
+<td><p>Evidence of AI interactions and second recording (minimum 10 minutes).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="understand-the-problem-before-choosing-a-method">
+<h2>1. Understand the problem before choosing a method<a class="headerlink" href="#understand-the-problem-before-choosing-a-method" title="Link to this heading">#</a></h2>
+<p>The activity title connects routing to the Traveling Salesman family of problems. The posted task: start in West Lafayette and end in New York City, is a shortest-path problem unless the instructor adds a requirement to visit every designated city. The cities in the dataset are available network nodes; their presence alone does not make each one a required stop.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Term</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Connection to Your Work</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Shortest Path</strong></p></td>
+<td><p>A minimum-total-cost path from a source to a destination through allowed connections.</p></td>
+<td><p>Your assigned start-to-end routing task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dijkstra’s Algorithm</strong></p></td>
+<td><p>An algorithm for finding shortest paths with nonnegative, additive edge weights.</p></td>
+<td><p>Use distance, time, or an appropriate combined edge cost to determine an optimal route.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Nearest-Neighbor Heuristic</strong></p></td>
+<td><p>A method that selects the nearest eligible next stop at each step. It can produce a useful route but does not guarantee optimality.</p></td>
+<td><p>Compare this strategy with systematic shortest-path methods.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Classic Traveling Salesman Problem (TSP)</strong></p></td>
+<td><p>An optimization problem that seeks a minimum-cost tour visiting every required city exactly once and returning to the starting point.</p></td>
+<td><p>A related routing problem with additional visitation and return requirements.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Dijkstra selects the unsettled node with the smallest total tentative cost from the start. It does not simply choose the shortest outgoing road from the current city. Dijkstra alone does not solve the classic TSP (Dijkstra, 1959; MathWorks, n.d.-a, n.d.-b).</p>
+<section id="use-precise-network-language">
+<h3>Use precise network language<a class="headerlink" href="#use-precise-network-language" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Node: a city or location. Edge: an allowed road connection. A directed edge permits travel only in its stated direction.</p></li>
+<li><p>Weight: a numerical cost assigned to an edge, such as miles, minutes, or a normalized combined score.</p></li>
+<li><p>Path: a sequence of connected nodes. Objective: the quantity you minimize. Hard constraint: a requirement every acceptable route must satisfy.</p></li>
+</ul>
+</section>
+<section id="why-additional-stops-make-the-problem-harder">
+<h3>Why additional stops make the problem harder<a class="headerlink" href="#why-additional-stops-make-the-problem-harder" title="Link to this heading">#</a></h3>
+<p>In a complete symmetric classic TSP with n distinct cities, fixing the starting city and treating reverse tours as identical gives (n − 1)! / 2 possible tours. For 5 cities there are 12; for 10, 181,440; for 15, 43,589,145,600. These counts describe the classic tour problem, not the number of feasible paths in your supplied road network. Computation becomes valuable, but the mathematical problem must still be specified correctly.</p>
+</section>
+</section>
+<section id="why-begin-unplugged">
+<h2>2. Why begin unplugged?<a class="headerlink" href="#why-begin-unplugged" title="Link to this heading">#</a></h2>
+<p>Before opening AI, work through the network yourself. This creates a reference solution and makes your assumptions visible. When you later receive MATLAB code or a confident AI recommendation, you have calculations and a decision process against which to test it.</p>
+<section id="computational-thinking-in-this-activity">
+<h3>Computational thinking in this activity<a class="headerlink" href="#computational-thinking-in-this-activity" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Practice</p></th>
+<th class="head"><p>How You Apply It</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Decomposition</strong></p></td>
+<td><p>Break the problem into smaller tasks: reading data, representing roads, defining costs, finding a route, and verifying results.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Pattern Recognition</strong></p></td>
+<td><p>Identify recurring comparisons and updates across cities and candidate routes.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Abstraction</strong></p></td>
+<td><p>Represent the network using nodes and edges, retaining only the attributes relevant to the routing decision.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Algorithm Design</strong></p></td>
+<td><p>Develop an ordered process with explicit updates, decision rules, stopping conditions, and outputs.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These practices connect to computational thinking as a way to formulate and solve problems, beyond programming syntax (Wing, 2006). In this activity, critical thinking adds a second question: Is the process solving the right problem, and does the evidence support our claim?</p>
+</section>
+<section id="scaffolding-building-toward-independent-judgment">
+<h3>Scaffolding: building toward independent judgment<a class="headerlink" href="#scaffolding-building-toward-independent-judgment" title="Link to this heading">#</a></h3>
+<p>You move from a visible paper model to a written procedure, MATLAB implementation, stakeholder model, and critique of AI. The map, trace table, peer explanation, and testing checklist provide temporary support. You should gradually be able to explain and evaluate a new routing decision without relying on those supports.</p>
+<p>Research offers support for this design, with limits. Belland et al. (2017) synthesized 144 studies of computer-based STEM scaffolding and reported an average cognitive effect of g = 0.46. Freeman et al. (2014) analyzed 225 undergraduate STEM studies; active learning improved exam and concept-inventory performance by 0.47 standard deviations. Neither result measures this particular routing activity.</p>
+<p>Chen et al. (2023) found an overall effect of g ≈ 1.03 across 13 studies of unplugged computational-thinking learning, with substantial variation. Their evidence concerns K–12 learners, so it does not establish an expected effect for this university course. Effect sizes are standardized differences, not percentages.</p>
+</section>
+<section id="help-yourself-remember-and-transfer-the-reasoning">
+<h3>Help yourself remember and transfer the reasoning<a class="headerlink" href="#help-yourself-remember-and-transfer-the-reasoning" title="Link to this heading">#</a></h3>
+<p>After the activity, explain the method from memory and apply it to a changed network. Retrieval practice can strengthen conceptual learning (Karpicke &amp; Blunt, 2011). Completing an engaging task does not guarantee retention; explaining, checking, and revisiting your reasoning helps make the learning usable later.</p>
+</section>
+</section>
+<section id="part-a-individual-unplugged-investigation">
+<h2>3. Part A: Individual unplugged investigation<a class="headerlink" href="#part-a-individual-unplugged-investigation" title="Link to this heading">#</a></h2>
+<p>Work individually. No electronics at the tables during the unplugged work. Obtain the dataset from Brightspace before this stage, or follow the instructor’s arrangement for access to a printed copy.</p>
+<ol class="arabic simple">
+<li><p>Download <a class="reference download internal" download="" href="../../../../_downloads/5e28f8ba3dfc80c7835d9d7007a9f2b0/AI_02_cities_dataset.xlsx"><code class="xref download docutils literal notranslate"><span class="pre">AI_02_cities_dataset.xlsx</span></code></a>  Read the column names and units. Identify which connections exist and whether roads are directed or bidirectional.</p></li>
+<li><p>On paper, draw a visual network. Label each city and each allowed connection. Use a legend if listing every attribute on the map makes it difficult to read. A schematic map is sufficient; straight-line drawing length is not road distance.</p></li>
+<li><p>Mark West Lafayette as the start and New York City as the destination. Use the supplied road values, rather than distances estimated from your drawing.</p></li>
+<li><p>Find a candidate minimum-distance route. List its cities in order and calculate the sum of all segment distances. Keep enough comparisons or a trace table to explain your claim.</p></li>
+<li><p>Repeat using travel time as the objective. Calculate its total time with consistent units. The fastest route may be the same as, or different from, the shortest route.</p></li>
+<li><p>For both routes, calculate the other available totals as well: distance, time, toll, and the stated risk measure. Keep raw metrics separate from any later combined score.</p></li>
+<li><p>Check that every segment appears in the dataset and that each connection is used in an allowed direction. Save your paper work before moving to AI.</p></li>
+</ol>
+<section id="route-calculation-record">
+<h3>Route Calculation Record<a class="headerlink" href="#route-calculation-record" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>What to Show</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Route</strong></p></td>
+<td><p>An ordered sequence of cities from West Lafayette to New York City.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Calculation</strong></p></td>
+<td><p>Individual road values and their total, including appropriate units.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Reasoning</strong></p></td>
+<td><p>Comparisons of candidate routes or a trace of Dijkstra’s algorithm. Do not claim a route is optimal without sufficient evidence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Data Assumptions</strong></p></td>
+<td><p>Assumptions about road directionality, missing values, and risk interpretation, along with any unresolved questions.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="save-these-individual-artifacts">
+<h3>Save these individual artifacts<a class="headerlink" href="#save-these-individual-artifacts" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>A clear photograph of your labeled network.</p></li>
+<li><p>A photograph of your distance-based route and final distance calculation.</p></li>
+<li><p>A photograph of your time-based route and final time calculation.</p></li>
+</ul>
+<p>Upload these photographs to Gradescope as directed in the class slides. If two objectives give the same route, show both calculations rather than inventing a difference.</p>
+</section>
+</section>
+<section id="dijkstras-algorithm-explanation-and-worked-example">
+<h2>4. Dijkstra’s algorithm: Explanation and worked example<a class="headerlink" href="#dijkstras-algorithm-explanation-and-worked-example" title="Link to this heading">#</a></h2>
+<p>Dijkstra’s method finds minimum-total-cost paths when edge weights are nonnegative. Each node has a tentative label: the lowest cost found so far from the start. “Settled” means that label has been finalized (Dijkstra, 1959).</p>
+<ol class="arabic simple">
+<li><p>Initialize the start label to 0 and all others to infinity. Leave predecessors blank.</p></li>
+<li><p>Select the unsettled node u with the smallest finite label.</p></li>
+<li><p>For each unsettled neighbor v, compute candidate = label(u) + weight(u,v). If the candidate is smaller than label(v), update label(v) and record u as its predecessor. This update is called relaxation.</p></li>
+<li><p>Settle u. Continue until the destination is settled, or no finite unsettled label remains.</p></li>
+<li><p>If the destination was reached, follow predecessors backward to reconstruct the route. Otherwise report that no feasible path exists.</p></li>
+</ol>
+<p>Why it works: with nonnegative edge costs, extending a path cannot lower its existing cost. The smallest unsettled label can therefore be finalized. A simple array implementation takes O(V²) time; priority-queue versions can be more efficient on sparse graphs. V is the number of nodes.</p>
+<section id="illustrative-network-not-the-class-dataset">
+<h3>Illustrative network, not the class dataset<a class="headerlink" href="#illustrative-network-not-the-class-dataset" title="Link to this heading">#</a></h3>
+<p>Use undirected edges A–B = 2, A–C = 5, B–C = 1, B–D = 6, and C–D = 2. Find a route from A to D; weights are generic cost units.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+<col style="width: 20.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Action</p></th>
+<th class="head"><p>B Label</p></th>
+<th class="head"><p>C Label</p></th>
+<th class="head"><p>D Label</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Initialize at A</p></td>
+<td><p><span class="math notranslate nohighlight">\(\infty\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\infty\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\infty\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Settle A; update its neighbors</p></td>
+<td><p>2 via A</p></td>
+<td><p>5 via A</p></td>
+<td><p><span class="math notranslate nohighlight">\(\infty\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Settle B; update C and D</p></td>
+<td><p>2</p></td>
+<td><p>3 via B</p></td>
+<td><p>8 via B</p></td>
+</tr>
+<tr class="row-odd"><td><p>Settle C; update D</p></td>
+<td><p>2</p></td>
+<td><p>3</p></td>
+<td><p>5 via C</p></td>
+</tr>
+<tr class="row-even"><td><p>Settle D; stop</p></td>
+<td><p>2</p></td>
+<td><p>3</p></td>
+<td><p>5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Predecessors give D ← C ← B ← A. Reverse that sequence: A → B → C → D, with total cost 2 + 1 + 2 = 5. Stop when the destination is settled, not merely when first discovered.</p>
+</section>
+<section id="translate-the-logic-into-your-handwritten-flowchart">
+<h3>Translate the logic into your handwritten flowchart<a class="headerlink" href="#translate-the-logic-into-your-handwritten-flowchart" title="Link to this heading">#</a></h3>
+<p>Include start/end symbols; data input; initialization; a loop for selecting nodes; a neighbor-update loop; comparison decisions; a destination/unreachable test; and route reconstruction. Specify a consistent tie rule. Equal-cost paths can both be valid.</p>
+<p>For MATLAB verification, shortestpath can return the path and total graph weight. Its positive-weight method uses Dijkstra. Use it as an independent check if permitted; the function call does not replace explaining your own algorithm (MathWorks, n.d.-a).</p>
+</section>
+</section>
+<section id="part-b-individual-design-and-ai-assisted-matlab">
+<h2>5. Part B: Individual design and AI-assisted MATLAB<a class="headerlink" href="#part-b-individual-design-and-ai-assisted-matlab" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Before opening AI, draw your flowchart and write the step-by-step algorithm by hand. Define the inputs, objective selection, data representation, updates, stopping rule, and outputs.</p></li>
+<li><p>Give AI the instructor-provided dataset and your algorithm for this activity. Ask it to help translate your design into MATLAB. You may use any permitted AI tool; the slides suggest trying Claude if you have not used it for coding.</p></li>
+<li><p>Keep screenshots of the conversation, including prompts, generated code, follow-up questions, and corrections. Record the tool/model label shown and the date.</p></li>
+<li><p>Create a program that can switch between distance and time without changing the network connections. Label the chosen objective and units in the output.</p></li>
+<li><p>Run the program and compare it with your paper routes. Recalculate output totals directly from the original data. Investigate disagreements rather than assuming either result is correct.</p></li>
+<li><p>Save your individual code, output, tests, and design before combining work with your team.</p></li>
+</ol>
+<section id="your-program-should-report">
+<h3>Your program should report<a class="headerlink" href="#your-program-should-report" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The ordered route and the selected objective.</p></li>
+<li><p>Total distance, time, and toll, plus the clearly defined route-risk measure when those fields are available.</p></li>
+<li><p>The combined score when used later, with its weights and normalization constants.</p></li>
+<li><p>Whether all stated hard constraints are satisfied; a clear message if no feasible route exists.</p></li>
+</ul>
+</section>
+<section id="minimum-verification-checks">
+<h3>Minimum verification checks<a class="headerlink" href="#minimum-verification-checks" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Check</p></th>
+<th class="head"><p>Evidence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Original Data</strong></p></td>
+<td><p>Verify labels, units, connection directionality, and handling of missing values.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Manual Comparison</strong></p></td>
+<td><p>Compare the distance-based and time-based results with your handwritten calculations.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Simple Known Case</strong></p></td>
+<td><p>Test a small network for which you can independently determine the correct route.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Disconnection</strong></p></td>
+<td><p>Remove a necessary connection and verify that the program reports an unreachable destination.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Ties and Data Validity</strong></p></td>
+<td><p>Recognize equal-cost alternatives and verify that the program rejects negative edge weights and other invalid inputs.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Do not encode “no road” as a zero-cost connection. In an edge list, omit absent edges. Explain the meaning of zeros if using a matrix. AI-generated MATLAB may confuse a missing road with a free road.</p>
+<p>Activity-specific permission: AI assistance is explicitly assigned here for coding and later comparison. Follow the scope in these instructions and the course policy for all other work. Your team must still understand and verify every submitted result.</p>
+</section>
+</section>
+<section id="part-c-team-synthesis-and-human-priorities">
+<h2>6. Part C: Team synthesis and human priorities<a class="headerlink" href="#part-c-team-synthesis-and-human-priorities" title="Link to this heading">#</a></h2>
+<section id="compare-individual-approaches">
+<h3>Compare individual approaches<a class="headerlink" href="#compare-individual-approaches" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Each person explains their flowchart, algorithm, prompts, and tests. Identify differences in representation, objective selection, tie handling, and validation.</p></li>
+<li><p>Discuss advantages and limitations using evidence. Different code does not necessarily mean different logic; identical routes do not necessarily mean identical assumptions.</p></li>
+<li><p>Combine your work into one team program. Document what you retained, changed, and verified.</p></li>
+</ol>
+</section>
+<section id="choose-the-stakeholder-you-represent">
+<h3>Choose the stakeholder you represent<a class="headerlink" href="#choose-the-stakeholder-you-represent" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Context</p></th>
+<th class="head"><p>Possible Considerations to Investigate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Emergency Medical Vehicle</strong></p></td>
+<td><p>Response time, reliable access, and safety. Any special permissions must be explicitly stated rather than assumed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Delivery Company</strong></p></td>
+<td><p>Travel time, distance, toll costs, driver safety, and operational reliability.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Family Traveling</strong></p></td>
+<td><p>Arrival time, toll budget, safety, and travel burden.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Electric Vehicle</strong></p></td>
+<td><p>Energy consumption and charging feasibility. Distance alone is insufficient to determine battery feasibility.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>City Government</strong></p></td>
+<td><p>Public safety, traffic congestion, neighborhood disruption, equity, and public cost.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Choose one of these contexts. Treat the listed considerations as starting points, not assigned weights or facts about what every stakeholder wants. If a priority requires information absent from the dataset, state the limitation or identify a clearly labeled assumption.</p>
+</section>
+<section id="recording-1-context-and-cost-discussion-at-least-10-minutes">
+<h3>Recording 1: Context and cost discussion, at least 10 minutes<a class="headerlink" href="#recording-1-context-and-cost-discussion-at-least-10-minutes" title="Link to this heading">#</a></h3>
+<p>Record your team discussion in Teams or Zoom. Identify participants and make sure everyone contributes. Explain your context, stakeholders, competing priorities, constraints, and weights. The four preference weights for distance, time, toll, and risk must sum to 100%.</p>
+<ul class="simple">
+<li><p>Decide what matters and why before asking AI for its priorities.</p></li>
+<li><p>Explain whose needs your choice represents and who might experience a disadvantage.</p></li>
+<li><p>Separate hard constraints from preferences: a closed road is prohibited; a preference for low tolls trades against other preferences.</p></li>
+<li><p>Decide how to handle an accident or road construction and identify which model input would change.</p></li>
+</ul>
+<p>For this first decision stage, do not ask AI to choose your context priorities or weights. AI may help implement your cost equation and MATLAB program after you have established the modeling choices. Submit Recording 1 to Gradescope.</p>
+</section>
+</section>
+<section id="part-d-cost-function-trade-offs-and-disruption">
+<h2>7. Part D: Cost function, trade-offs, and disruption<a class="headerlink" href="#part-d-cost-function-trade-offs-and-disruption" title="Link to this heading">#</a></h2>
+<p>A weighted cost function converts several preferences into one score. It makes your priorities explicit; it does not make them objectively correct. Do not add miles, minutes, dollars, and risk scores directly without a stated scaling method.</p>
+<section id="one-consistent-method-for-this-activity">
+<h3>One consistent method for this activity<a class="headerlink" href="#one-consistent-method-for-this-activity" title="Link to this heading">#</a></h3>
+<p>Let edge <span class="math notranslate nohighlight">\(e\)</span> have distance <span class="math notranslate nohighlight">\(d_e\)</span>, time <span class="math notranslate nohighlight">\(t_e\)</span>, toll <span class="math notranslate nohighlight">\(p_e\)</span>, and risk score <span class="math notranslate nohighlight">\(r_e\)</span>. Choose positive reference scales <span class="math notranslate nohighlight">\(D_0\)</span>, <span class="math notranslate nohighlight">\(T_0\)</span>, <span class="math notranslate nohighlight">\(P_0\)</span>, and <span class="math notranslate nohighlight">\(R_0\)</span> from the original dataset or justified external benchmarks. Use the same scales for every candidate route and record them. For example, each scale could be the largest positive value of that attribute across the original edges.</p>
+<div class="math notranslate nohighlight">
+\[
+c_e = w_D\frac{d_e}{D_0} + w_T\frac{t_e}{T_0} + w_P\frac{p_e}{P_0} + w_R\frac{r_e}{R_0}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+C(\text{route}) = \sum_{e \in \text{route}} c_e
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+w_D + w_T + w_P + w_R = 1
+\]</div>
+<p>with every weight <span class="math notranslate nohighlight">\(\geq 0\)</span>.</p>
+<p>Enter percentages as fractions: 25% becomes 0.25. The score is dimensionless, not dollars. If an attribute is zero on every edge, give its contribution zero rather than dividing by zero; document the treatment. Keep the original scales fixed during a weight comparison or disruption test.</p>
+</section>
+<section id="limits-you-must-explain">
+<h3>Limits you must explain<a class="headerlink" href="#limits-you-must-explain" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Dijkstra applies to this combined score when it is nonnegative and additive across edges.</p></li>
+<li><p>Adding road risk scores creates an exposure index under an explicit assumption. A 1–10 score is not automatically a probability, and equal numerical steps may not represent equal changes in actual danger.</p></li>
+<li><p>A weight expresses a preference; it does not enforce a strict total budget, deadline, or battery limit. Those restrictions can require additional search or an expanded model. Do not claim that a weighted penalty guarantees feasibility.</p></li>
+<li><p>If you model EV charging without charger, energy, and battery data, describe a limitation rather than claiming the route is charging-feasible.</p></li>
+</ul>
+</section>
+<section id="test-the-model">
+<h3>Test the model<a class="headerlink" href="#test-the-model" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p>Run your weighted model and report all raw route metrics alongside its score.</p></li>
+<li><p>Change the importance of one attribute, rebalance the others to total 100%, and rerun. Explain whether the route changes.</p></li>
+<li><p>Model one accident or construction event: remove a closed edge, or increase its time/risk as justified. Do not represent closure with a merely large penalty if it must never be used.</p></li>
+<li><p>Recompute, verify feasibility, and compare with your original recommendation. If you cannot enforce a hard constraint in your implementation, state that clearly.</p></li>
+</ol>
+</section>
+</section>
+<section id="part-e-ai-recommendation-and-critical-evaluation">
+<h2>8. Part E: AI recommendation and critical evaluation<a class="headerlink" href="#part-e-ai-recommendation-and-critical-evaluation" title="Link to this heading">#</a></h2>
+<p>Only after documenting your team’s own priorities, begin the second comparison stage. Now ask AI to use the same dataset and stakeholder context to propose weights and a best route. Save its response before requesting revisions. Label any AI-created assumptions separately from supplied data.</p>
+<ol class="arabic simple">
+<li><p>Provide the original network, units, directionality, start, destination, and stakeholder context. Explain the task and ask AI to state its objective, weights, normalization, constraints, and recommended route.</p></li>
+<li><p>Preserve your original team model. Use the AI proposal as a separate model so you can compare decisions.</p></li>
+<li><p>Check every proposed road and recalculate the route totals from the dataset. If AI supplies code, run and test it. A fluent written route is not evidence of numerical optimization.</p></li>
+<li><p>Evaluate AI’s weights and assumptions. Ask for clarification where needed; keep the initial response and your follow-up record.</p></li>
+<li><p>Decide whether to accept, modify, or reject the recommendation. Support that decision with model outputs and stakeholder consequences.</p></li>
+</ol>
+<section id="recording-2-ai-comparison-and-reflection-at-least-10-minutes">
+<h3>Recording 2: AI comparison and reflection, at least 10 minutes<a class="headerlink" href="#recording-2-ai-comparison-and-reflection-at-least-10-minutes" title="Link to this heading">#</a></h3>
+<p>Record your discussion in Teams or Zoom. Address each point below with examples from your work. Keep the recording and use the posted team-reflection submission link; the slides explicitly name Gradescope for Recording 1, while the second recording’s exact link should be checked in the assignment.</p>
+<ul class="simple">
+<li><p>What did AI assume “best” meant? What objective did it optimize?</p></li>
+<li><p>What information did it ignore, invent, or leave uncertain?</p></li>
+<li><p>Did it normalize variables appropriately? What weights did it assume?</p></li>
+<li><p>Were all constraints respected? Would different weights change the recommendation?</p></li>
+<li><p>How do the team and AI routes compare in distance, time, toll, risk, and feasibility?</p></li>
+<li><p>Which steps of the unplugged work, flowchart, coding, and testing helped you improve your prompts or judge AI’s output?</p></li>
+<li><p>Why would a stakeholder hire an engineer for this decision? Identify the responsibility and verification your team supplied.</p></li>
+<li><p>Should the AI recommendation be accepted, modified, or rejected, and why?</p></li>
+</ul>
+</section>
+<section id="ai-optimization-and-learning-are-different">
+<h3>AI, optimization, and learning are different<a class="headerlink" href="#ai-optimization-and-learning-are-different" title="Link to this heading">#</a></h3>
+<p>An LLM generates text and code; a shortest-path algorithm performs a specified graph computation. An LLM can help write a solver without its route suggestion being a verified optimum. Running Dijkstra repeatedly is not machine learning: the algorithm does not learn new priorities from those runs. AI literacy includes recognizing these distinctions and evaluating capabilities critically (Long &amp; Magerko, 2020).</p>
+</section>
+</section>
+<section id="ai-flo-key-skills-and-evidence-of-learning">
+<h2>9. AI-FLO key skills and evidence of learning<a class="headerlink" href="#ai-flo-key-skills-and-evidence-of-learning" title="Link to this heading">#</a></h2>
+<p>The class slides identify Key Skill 6 as the primary target. The activity also explicitly practices Key Skills 1 and 5. Comparing AI with a conventional optimization method supports understanding tool differences, but a conventional solver is not automatically a second AI technology.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Skill</p></th>
+<th class="head"><p>How you practice it</p></th>
+<th class="head"><p>Evidence in your work</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>KS6 — Primary:</strong> Recognize overarching ethical principles, trade-offs, and consequences in AI-aided decision making.</p></td>
+<td><p>Choose stakeholder priorities; weigh safety, efficiency, cost, and effects on others.</p></td>
+<td><p>Justify weights; name beneficiaries and those bearing risk; explain accepted consequences.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>KS1:</strong> Apply critical thinking to develop and support field-relevant decisions informed by AI-driven insights.</p></td>
+<td><p>Evaluate your model and AI’s proposal against data, assumptions, and constraints.</p></td>
+<td><p>Recalculated metrics; documented checks; evidence-based accept/modify/reject decision.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>KS5:</strong> Communicate clearly and effectively about AI usage and the choices surrounding it in a given field.</p></td>
+<td><p>Explain prompts, code assistance, team decisions, validation, and limitations.</p></td>
+<td><p>Conversation screenshots, recordings, readable results, and AI-use statement.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>KS3 — Supporting:</strong> Identify AI capabilities, strengths, and limitations in the field.</p></td>
+<td><p>Distinguish an LLM suggestion from an optimization result.</p></td>
+<td><p>Examples of what AI helped with and what required independent checking.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Skill wording is drawn from the course AI-FLO key-skills materials. Completion of an activity is an opportunity to develop a skill; the quality of your explanation and evidence demonstrates your achievement.</p>
+<section id="the-trade-offs-you-should-be-able-to-explain">
+<h3>The trade-offs you should be able to explain<a class="headerlink" href="#the-trade-offs-you-should-be-able-to-explain" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Efficiency versus safety: reducing time or distance may increase an exposure measure.</p></li>
+<li><p>Direct cost versus travel burden: avoiding tolls may increase distance, time, or energy demand.</p></li>
+<li><p>One stakeholder versus another: a company benefit may create neighborhood disruption or driver burden.</p></li>
+<li><p>Simple model versus realistic decision: an easy-to-compute score can omit traffic variability, charging, or unequal impacts.</p></li>
+<li><p>A fixed recommendation versus robustness: a useful route should be reassessed when roads or priorities change.</p></li>
+</ul>
+<p>These are possible conflicts to investigate, not guaranteed differences in every dataset. If objectives agree or a route remains unchanged, explain that result using your data.</p>
+<p>The activity makes these issues visible because you first choose and test your own model, then compare it with another recommendation. A disagreement reveals assumptions you can examine; agreement still requires verification.</p>
+</section>
+</section>
+<section id="deliverables-and-submission-checklist">
+<h2>10. Deliverables and submission checklist<a class="headerlink" href="#deliverables-and-submission-checklist" title="Link to this heading">#</a></h2>
+<p>Retain all original individual work and both team recordings. The slides explicitly require the map/route photographs, screenshots of AI conversations, team code, and two recorded discussions. Package supporting calculations and comparison tables with the posted assignment.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 60.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Deliverable</p></th>
+<th class="head"><p>Required Content</p></th>
+<th class="head"><p>Submission Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Individual Paper Artifacts</strong></p></td>
+<td><p>Labeled map; shortest-distance route and calculation; fastest route and calculation.</p></td>
+<td><p>Individual</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Individual Technical Design</strong></p></td>
+<td><p>Handwritten flowchart and algorithm; individual MATLAB version and tests.</p></td>
+<td><p>Individual</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>AI Conversation Evidence</strong></p></td>
+<td><p>Screenshots showing initial requests, relevant responses, revisions, and tool/date information. Include individual coding evidence and team AI comparison evidence.</p></td>
+<td><p>Individual and Team</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Team MATLAB Program</strong></p></td>
+<td><p>One combined program; distance/time options; weighted cost; documented assumptions and verification.</p></td>
+<td><p>Team</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Recording 1</strong></p></td>
+<td><p>At least 10 minutes: team context, human-chosen priorities, constraints, weights, and disruption plan.</p></td>
+<td><p>Team</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Recording 2</strong></p></td>
+<td><p>At least 10 minutes: AI model comparison and reflection covering all required prompts.</p></td>
+<td><p>Team</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Supporting Analysis</strong></p></td>
+<td><p>Weights totaling 100%; scales; route metrics; constraint checks; sensitivity and disruption results. Include with the team analysis.</p></td>
+<td><p>Team</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Recommendation and Disclosure</strong></p></td>
+<td><p>Accept/modify/reject judgment with evidence; AI-use statement and cited sources. Include with the team reflection or analysis.</p></td>
+<td><p>Team</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="use-this-comparison-table-in-your-analysis">
+<h3>Use this comparison table in your analysis<a class="headerlink" href="#use-this-comparison-table-in-your-analysis" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 26.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Model / Scenario</p></th>
+<th class="head"><p>Route</p></th>
+<th class="head"><p>Distance</p></th>
+<th class="head"><p>Time</p></th>
+<th class="head"><p>Toll</p></th>
+<th class="head"><p>Risk*</p></th>
+<th class="head"><p>Feasible?</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Distance minimum</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Time minimum</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Team weighted</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>AI proposal</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Disruption test</p></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>*Define the route-risk measure. Include units in headings when completing the table. Attach weights, scales, score, and any violated constraint for each relevant model. Compare scores only when their weights and scales match; otherwise compare raw metrics and priorities.</p>
+</section>
+</section>
+<section id="ai-use-and-evidence">
+<h2>AI Use and Evidence<a class="headerlink" href="#ai-use-and-evidence" title="Link to this heading">#</a></h2>
+<p>Before opening AI, discuss your plan with your teammates. Choose your own stakeholder priorities and weights first. Use AI for implementation at this stage; ask AI for its own weights and route only during the later comparison stage. Preserve both models.</p>
+<section id="ai-use-statement">
+<h3>AI-Use Statement<a class="headerlink" href="#ai-use-statement" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Identify the AI tool and date.</p></li>
+<li><p>Describe its contributions.</p></li>
+<li><p>Explain which priorities and decisions your team made.</p></li>
+<li><p>List validation steps and corrections.</p></li>
+<li><p>State unresolved limitations.</p></li>
+<li><p>Include team member names and contributions.</p></li>
+</ul>
+<p>Cite any external information used to add or justify assumptions.</p>
+</section>
+<section id="team-recordings">
+<h3>Team Recordings<a class="headerlink" href="#team-recordings" title="Link to this heading">#</a></h3>
+<p>A recording must contain substantive reasoning; duration alone does not demonstrate learning.</p>
+</section>
+</section>
+<section id="final-reflection-and-references">
+<h2>11. Final reflection and references<a class="headerlink" href="#final-reflection-and-references" title="Link to this heading">#</a></h2>
+<section id="what-you-should-take-away">
+<h3>What you should take away<a class="headerlink" href="#what-you-should-take-away" title="Link to this heading">#</a></h3>
+<p>You practiced defining a decision, making its assumptions visible, implementing a method, testing evidence, and defending a recommendation. The best route is conditional on the network, objectives, constraints, and stakeholder priorities. Your responsibility is to explain those conditions and recognize when the recommendation needs to change.</p>
+<p>Use this final reflection prompt: What did your route optimize, what did it leave out, who was affected, and what evidence supports accepting, modifying, or rejecting the AI alternative?</p>
+</section>
+<section id="references">
+<h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
+<section id="course-sources">
+<h4>Course Sources<a class="headerlink" href="#course-sources" title="Link to this heading">#</a></h4>
+<p>Galarza Tohen, B. (2026). AI_02_Fall2026(1) [ENGR 13200 class slides]. Purdue University. Parts A–E and recording requirements in this guide follow slides 3–11; learning and reflection connections draw on slides 13–17.
+ENGR 13200 AI-FLO course materials. (n.d.). Key skills; AIFLO Key Skill 01; AI FLO Key Skill 05; AI FLO Key Skill 06 [Course planning documents]. Purdue University. These establish course-specific skill wording and alignment; they are not external validation studies.
+AI_02_cities_dataset.xls [Course dataset]. Use the posted version for all route calculations; it was not reproduced in this guide.</p>
+</section>
+<section id="algorithms-and-matlab">
+<h4>Algorithms and MATLAB<a class="headerlink" href="#algorithms-and-matlab" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Dijkstra, E. W. (1959). <a class="reference external" href="https://doi.org/10.1007/BF01386390">A note on two problems in connexion with graphs</a>. <em>Numerische Mathematik, 1</em>, 269–271. Foundational shortest-path algorithm reference.</p></li>
+<li><p>MathWorks. (n.d.-a). <a class="reference external" href="https://www.mathworks.com/help/matlab/ref/graph.shortestpath.html"><code class="docutils literal notranslate"><span class="pre">shortestpath</span></code>: Shortest path between two single nodes</a> [MATLAB documentation]. Retrieved December 11, 2026.</p></li>
+<li><p>MathWorks. (n.d.-b). <a class="reference external" href="https://www.mathworks.com/help/optim/ug/travelling-salesman-problem.html">Traveling Salesman Problem: Solver-Based</a> [Optimization Toolbox documentation]. Retrieved December 11, 2026. An optional extension; this solver-based TSP example is not required for the assigned shortest-path task.</p></li>
+</ul>
+</section>
+<section id="learning-computational-thinking-and-ai-literacy">
+<h4>Learning, computational thinking, and AI literacy<a class="headerlink" href="#learning-computational-thinking-and-ai-literacy" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Belland, B. R., Walker, A. E., Kim, N. J., &amp; Lefler, M. (2017). <a class="reference external" href="https://doi.org/10.3102/0034654316670999">Synthesizing results from empirical research on computer-based scaffolding in STEM education: A meta-analysis</a>. <em>Review of Educational Research, 87</em>(2), 309–344.</p></li>
+<li><p>Chen, P., Yang, D., Metwally, A. H. S., Lavonen, J., &amp; Wang, X. (2023). <a class="reference external" href="https://doi.org/10.1186/s40594-023-00434-7">Fostering computational thinking through unplugged activities: A systematic literature review and meta-analysis</a>. <em>International Journal of STEM Education, 10</em>, Article 47.</p></li>
+<li><p>Freeman, S., Eddy, S. L., McDonough, M., Smith, M. K., Okoroafor, N., Jordt, H., &amp; Wenderoth, M. P. (2014). <a class="reference external" href="https://doi.org/10.1073/pnas.1319030111">Active learning increases student performance in science, engineering, and mathematics</a>. <em>Proceedings of the National Academy of Sciences, 111</em>(23), 8410–8415.</p></li>
+<li><p>Karpicke, J. D., &amp; Blunt, J. R. (2011). <a class="reference external" href="https://doi.org/10.1126/science.1199327">Retrieval practice produces more learning than elaborative studying with concept mapping</a>. <em>Science, 331</em>(6018), 772–775.</p></li>
+<li><p>Long, D., &amp; Magerko, B. (2020). <a class="reference external" href="https://doi.org/10.1145/3313831.3376727">What is AI literacy? Competencies and design considerations</a>. <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em>, 1–16.</p></li>
+<li><p>Wing, J. M. (2006). <a class="reference external" href="https://doi.org/10.1145/1118178.1118215">Computational thinking</a>. <em>Communications of the ACM, 49</em>(3), 33–35.</p></li>
+</ul>
+</section>
+<section id="optional-class-video">
+<h4>Optional Class Video<a class="headerlink" href="#optional-class-video" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p><a class="reference external" href="https://youtu.be/EFg3u_E6eHU">Dijkstra’s Algorithm Explanation</a>: Video linked in the AI 2.2 slides. Use the written algorithm explanation and references above to check terminology and reasoning.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="rubric">
+<h2>Rubric<a class="headerlink" href="#rubric" title="Link to this heading">#</a></h2>
+<p>Each criterion is worth 5 points. Criteria 1–2 are scored individually; criteria 3–6 are scored on the team submission. AI-FLO emphasis: KS6, ethical trade-offs and consequences; KS1, evidence-based evaluation; KS5, transparent communication.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 43.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Criterion</p></th>
+<th class="head"><p>Full-Credit Evidence (5 Points)</p></th>
+<th class="head"><p>Partial-Credit Indicators</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1. Individual network and routes</strong></p>
+<p>5 points</p>
+</td>
+<td><p>Accurate labeled network; valid start-to-end routes for distance and time; correct segment sums and units; trace or comparisons supporting the choices. If both objectives give the same route, both calculations are shown.</p></td>
+<td><p>Reduce for omitted connections, unclear directionality, unsupported optimality claims, invalid segments, or calculation errors.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2. Individual flowchart and algorithm</strong></p>
+<p>5 points</p>
+</td>
+<td><p>Handwritten design describes a coherent shortest-path procedure, including initialization, cumulative-cost comparisons, updates, stopping, and path output. Distinguishes Dijkstra from simply selecting the nearest next city.</p></td>
+<td><p>Reduce for ambiguous steps, missing loop/decision logic, incomplete termination, or confusing local road cost with cumulative path cost.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>3. Team MATLAB implementation</strong></p>
+<p>5 points</p>
+</td>
+<td><p>Program runs with the supplied data; switches among distance, time, and weighted cost; reports the ordered route and labeled raw totals. Handles unavailable connections and identifies unreachable destinations.</p></td>
+<td><p>Reduce for execution failures, incorrect network handling, absent objective modes, incorrect totals, or outputs the team cannot explain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>4. Stakeholder priorities and ethical model</strong></p>
+<p>5 points</p>
+<p>KS6</p>
+</td>
+<td><p>Team chooses and justifies weights before the AI comparison; weights total 100%. Explains scaling, separates preferences from hard constraints, and identifies who benefits or bears risk. Recording 1 documents the reasoning for at least 10 minutes.</p></td>
+<td><p>Reduce for unexplained weights, incompatible unscaled units, constraints treated as guaranteed by weights alone, shallow stakeholder reasoning, or incomplete recording evidence.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>5. Verification and robustness</strong></p>
+<p>5 points</p>
+<p>KS1</p>
+</td>
+<td><p>Checks code against paper results and original data. Compares route metrics and feasibility; tests changed weights and an accident/closure or construction scenario. Explains outcomes and relevant limitations.</p></td>
+<td><p>Reduce for trusting outputs without checks, missing comparisons or scenarios, failure to model a closure correctly, or unsupported feasibility claims.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>6. AI critique and communication</strong></p>
+<p>5 points</p>
+<p>KS1, KS5, KS6</p>
+</td>
+<td><p>Evaluates AI assumptions, priorities, scaling, and constraints; supports an accept/modify/reject decision with evidence. Supplies screenshots, disclosure, and sources for external claims. Recording 2 provides at least 10 minutes of substantive reflection with all members contributing.</p></td>
+<td><p>Reduce for an unsupported recommendation, missing AI evidence/disclosure, overlooked assumptions, unclear human contributions, or incomplete reflection recording.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Total: 30 points</strong></p>
+<section id="scoring-scale-applied-to-each-criterion">
+<h3>Scoring scale applied to each criterion<a class="headerlink" href="#scoring-scale-applied-to-each-criterion" title="Link to this heading">#</a></h3>
+<p>5: Complete, accurate, and justified. 4: Mostly meets the criterion, with a minor omission or error. 3: Meets important elements but has a substantive gap. 2: Some relevant evidence, with major gaps or errors. 1: Minimal evidence demonstrating limited achievement. 0: No assessable evidence for that criterion.</p>
+<p>Assess the quality of reasoning and evidence, not whether a team agrees with AI or chooses a particular route. Recordings and other artifacts support the listed criteria; do not apply a second blanket deduction for the same missing evidence.</p>
+<p>Score: Individual ____ / 10 + Team ____ / 20 = Total ____ / 30</p>
+</section>
+</section>
+<section id="gradescope-submission">
+<h2>Gradescope Submission<a class="headerlink" href="#gradescope-submission" title="Link to this heading">#</a></h2>
+<ol class="arabic">
+<li><p><strong>Save Deliverables:</strong> Ensure all required assignment files are saved using the
+exact file names and file formats specified in the Deliverables Table. If a
+template file name contains the word <code class="docutils literal notranslate"><span class="pre">template</span></code>, replace only that word with
+your Purdue username.</p>
+<p>Do not submit MATLAB Live Scripts (<code class="docutils literal notranslate"><span class="pre">.mlx</span></code>), MATLAB autosave files (<code class="docutils literal notranslate"><span class="pre">.asv</span></code>),
+MATLAB figure files (<code class="docutils literal notranslate"><span class="pre">.fig</span></code>), or Microsoft Word documents (<code class="docutils literal notranslate"><span class="pre">.docx</span></code>). Submit
+only the files and file formats requested in the Deliverables Table.</p>
+</li>
+<li><p><strong>Navigate to Gradescope:</strong> Log in to Gradescope. From your Dashboard, open the
+assignment.</p></li>
+<li><p><strong>Upload your work:</strong> Select the <strong>Upload</strong> submission method. Drag and drop <strong>all</strong>
+required files (or a compressed <code class="docutils literal notranslate"><span class="pre">.zip</span></code> folder) into Gradescope, and select
+<strong>Upload</strong>.</p></li>
+<li><p><strong>Confirm Submission:</strong> When your upload is successful, you will see a confirmation
+message on your screen and receive an automated email receipt. Review your submission
+in Gradescope to verify that all required files are present, display correctly, and
+match the specifications in the Deliverables Table.</p>
+<p>A successful upload does not guarantee that your files are viewable by the grader.
+If you cannot view a required file in Gradescope, the grader cannot view it either.
+Correct any issues and resubmit before the assignment deadline.</p>
+</li>
+<li><p><strong>Add Team Members (if applicable):</strong> If this is a team assignment, add all team
+members to the submission. Each teammate should confirm they can see the submission
+in their own Gradescope account. For help, visit
+<a class="reference external" href="https://help.gradescope.com/article/m5qz2xsnjy-student-add-group-members">Gradescope’s documentation on adding team members</a>.</p></li>
+<li><p><strong>Review Autograder Results:</strong> Wait a few minutes for the autograder to evaluate the
+relevant files. Scroll down to view any failed test cases. If you need assistance
+interpreting the output or errors, ask your teaching team.</p></li>
+<li><p><strong>Resubmit if Necessary:</strong> You can edit your files and select <strong>Resubmit</strong> as many
+times as you need before the assignment deadline. Only your final, active submission
+is graded. <em>(Note: If you need to resubmit, you must upload <strong>all required files</strong>
+for the assignment again).</em></p></li>
+</ol>
+<p>For a detailed walkthrough, review the official
+<a class="reference external" href="https://guides.gradescope.com/hc/en-us/articles/21865616724749-Submitting-a-Code-assignment">Gradescope Submission Guide</a>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./Part_01_ENGR_Skills/M2_AI/tasks/ind_2"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../ind_1/instructions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><span class="section-number">2.1. </span>AI: Tic Tac Toe</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../ind_3/instructions.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><span class="section-number">2.3. </span>AI: EV Charging</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background">Background</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#activity-sequence">Activity Sequence</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#understand-the-problem-before-choosing-a-method">1. Understand the problem before choosing a method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-precise-network-language">Use precise network language</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-additional-stops-make-the-problem-harder">Why additional stops make the problem harder</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#why-begin-unplugged">2. Why begin unplugged?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computational-thinking-in-this-activity">Computational thinking in this activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scaffolding-building-toward-independent-judgment">Scaffolding: building toward independent judgment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#help-yourself-remember-and-transfer-the-reasoning">Help yourself remember and transfer the reasoning</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-a-individual-unplugged-investigation">3. Part A: Individual unplugged investigation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#route-calculation-record">Route Calculation Record</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#save-these-individual-artifacts">Save these individual artifacts</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dijkstras-algorithm-explanation-and-worked-example">4. Dijkstra’s algorithm: Explanation and worked example</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustrative-network-not-the-class-dataset">Illustrative network, not the class dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#translate-the-logic-into-your-handwritten-flowchart">Translate the logic into your handwritten flowchart</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-b-individual-design-and-ai-assisted-matlab">5. Part B: Individual design and AI-assisted MATLAB</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#your-program-should-report">Your program should report</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#minimum-verification-checks">Minimum verification checks</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-c-team-synthesis-and-human-priorities">6. Part C: Team synthesis and human priorities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-individual-approaches">Compare individual approaches</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-stakeholder-you-represent">Choose the stakeholder you represent</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-1-context-and-cost-discussion-at-least-10-minutes">Recording 1: Context and cost discussion, at least 10 minutes</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-d-cost-function-trade-offs-and-disruption">7. Part D: Cost function, trade-offs, and disruption</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#one-consistent-method-for-this-activity">One consistent method for this activity</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#limits-you-must-explain">Limits you must explain</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#test-the-model">Test the model</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#part-e-ai-recommendation-and-critical-evaluation">8. Part E: AI recommendation and critical evaluation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#recording-2-ai-comparison-and-reflection-at-least-10-minutes">Recording 2: AI comparison and reflection, at least 10 minutes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-optimization-and-learning-are-different">AI, optimization, and learning are different</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-flo-key-skills-and-evidence-of-learning">9. AI-FLO key skills and evidence of learning</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-trade-offs-you-should-be-able-to-explain">The trade-offs you should be able to explain</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deliverables-and-submission-checklist">10. Deliverables and submission checklist</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#use-this-comparison-table-in-your-analysis">Use this comparison table in your analysis</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-use-and-evidence">AI Use and Evidence</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ai-use-statement">AI-Use Statement</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#team-recordings">Team Recordings</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#final-reflection-and-references">11. Final reflection and references</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-you-should-take-away">What you should take away</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#course-sources">Course Sources</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#algorithms-and-matlab">Algorithms and MATLAB</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#learning-computational-thinking-and-ai-literacy">Learning, computational thinking, and AI literacy</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-class-video">Optional Class Video</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rubric">Rubric</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#scoring-scale-applied-to-each-criterion">Scoring scale applied to each criterion</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradescope-submission">Gradescope Submission</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By <a href="/fall-2026/Appendices/contributors.html">Contributors</a>
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2025 All rights reserved..
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../../../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../../../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
